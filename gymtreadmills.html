@@ -1,0 +1,1327 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        @media (max-width: 992px) {
+            .header-container {
+                flex-wrap: wrap;
+                justify-content: space-between;
+                padding: 0 1rem;
+            }
+
+            .mobile-menu {
+                display: block;
+                font-size: 1.5rem;
+                cursor: pointer;
+                color: #333;
+            }
+
+            #main-nav {
+                position: absolute;
+                top: 70px;
+                left: 0;
+                width: 100%;
+                background: #fff;
+                flex-direction: column;
+                align-items: flex-start;
+                max-height: 0;
+                overflow: hidden;
+                transition: max-height 0.4s ease;
+                z-index: 999;
+                box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            }
+
+            #main-nav.active {
+                max-height: 100vh;
+            }
+
+            #main-nav>li {
+                width: 100%;
+                padding: 10px 20px;
+                border-bottom: 1px solid #eee;
+            }
+
+            .dropdown-menu,
+            .mega-menu {
+                position: static;
+                display: none;
+                background: #f9f9f9;
+                padding: 10px;
+                width: 100%;
+                box-shadow: none;
+            }
+
+            #main-nav>li.active .dropdown-menu {
+                display: block;
+            }
+
+            .search-box {
+                width: 100%;
+                margin-top: 10px;
+            }
+
+            .footer-container {
+                flex-direction: column;
+                gap: 2rem;
+            }
+
+            .footer-about,
+            .footer-links,
+            .footer-contact {
+                margin-bottom: 30px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .feature-image {
+                height: 180px;
+            }
+
+            .product-info {
+                padding: 1rem;
+            }
+
+            .section-header h2 {
+                font-size: 1.8rem;
+            }
+
+            .feature-card h3 {
+                font-size: 1.1rem;
+            }
+
+            .quote-btn,
+            .get-quote-btn {
+                font-size: 0.9rem;
+                padding: 10px;
+            }
+
+            .features-container {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 1rem;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .features-container {
+                grid-template-columns: 1fr;
+            }
+
+            .feature-actions {
+                flex-direction: column;
+                gap: 0.8rem;
+            }
+
+            .quote-btn,
+            .get-quote-btn {
+                width: 100%;
+                margin-right: 0;
+            }
+
+            .whatsapp-btn {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .section-header h2 {
+                font-size: 1.5rem;
+            }
+
+            .product-price {
+                font-size: 1.2rem;
+            }
+        }
+
+
+        /* Base Styles */
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #3498db;
+            --accent-color: #e74c3c;
+            --whatsapp-color: #25D366;
+            --text-color: #333;
+            --light-bg: #f5f7fa;
+            --card-bg: #ffffff;
+            --rating-color: #f39c12;
+            --category-bg: #f0f0f0;
+            --overlay-bg: rgba(0, 0, 0, 0.7);
+            --discount-color: #27ae60;
+            --stock-color: #27ae60;
+            --out-of-stock: #e74c3c;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--light-bg);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        /* Product Section */
+        .product-section {
+            max-width: 1200px;
+            margin: 3rem auto;
+            padding: 0 1.5rem;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 2.5rem;
+        }
+
+        .section-header h2 {
+            font-size: 2.2rem;
+            color: var(--primary-color);
+            position: relative;
+            padding-bottom: 1rem;
+        }
+
+        .section-header h2::after {
+            content: '';
+            position: absolute;
+            width: 80px;
+            height: 3px;
+            background: var(--secondary-color);
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        /* Features Container */
+        .features-container {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        /* Feature Card */
+        .feature-card {
+            background: var(--card-bg);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            position: relative;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+        }
+
+        /* Badges */
+        .product-badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: var(--accent-color);
+            color: white;
+            padding: 0.25rem 0.5rem;
+            border-radius: 3px;
+            font-size: 0.75rem;
+            font-weight: bold;
+            z-index: 2;
+        }
+
+        .badge-best-seller {
+            background: var(--accent-color);
+        }
+
+        .badge-new {
+            background: var(--secondary-color);
+        }
+
+        .badge-sale {
+            background: var(--discount-color);
+        }
+
+        /* Feature Image */
+        .feature-image {
+            height: 200px;
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .feature-image img {
+            width: 225px;
+            height: 200px;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .feature-card:hover .feature-image img {
+            transform: scale(1.05);
+        }
+
+        .image-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            padding: 1rem;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.7), transparent);
+        }
+
+        .quick-view {
+            position: absolute;
+            bottom: -50px;
+            left: 0;
+            width: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            color: white;
+            text-align: center;
+            padding: 0.5rem;
+            transition: all 0.3s ease;
+            z-index: 1;
+        }
+
+        .feature-image:hover .quick-view {
+            bottom: 0;
+        }
+
+        /* Product Info */
+        .product-info {
+            padding: 1.5rem;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-category {
+            display: inline-block;
+            background: var(--category-bg);
+            color: #555;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            margin-bottom: 0.8rem;
+            align-self: flex-start;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .product-info h3 {
+            font-size: 1.1rem;
+            margin-bottom: 0.8rem;
+            color: var(--primary-color);
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+
+        .product-info h3:hover {
+            color: var(--secondary-color);
+        }
+
+        /* Product Meta */
+        .product-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.8rem;
+        }
+
+        .product-rating {
+            color: var(--rating-color);
+            font-size: 0.9rem;
+        }
+
+        .rating-count {
+            color: #777;
+            font-size: 0.8rem;
+            margin-left: 0.3rem;
+        }
+
+        .product-stock {
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        .in-stock {
+            color: var(--stock-color);
+        }
+
+        .out-of-stock {
+            color: var(--out-of-stock);
+        }
+
+        /* Price Styles */
+        .product-price {
+            margin-bottom: 1rem;
+        }
+
+        .current-price {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--accent-color);
+        }
+
+        .original-price {
+            font-size: 0.9rem;
+            text-decoration: line-through;
+            color: #777;
+            margin-left: 0.5rem;
+        }
+
+        .discount-badge {
+            background: var(--discount-color);
+            color: white;
+            padding: 0.2rem 0.5rem;
+            border-radius: 3px;
+            font-size: 0.75rem;
+            font-weight: bold;
+            margin-left: 0.5rem;
+        }
+
+        /* Feature Actions */
+        .feature-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: auto;
+        }
+
+        .quote-btn,
+        .get-quote-btn {
+            background: #0943a1;
+            color: white;
+            border: none;
+            padding: 0.6rem 1.2rem;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            font-size: 0.9rem;
+            flex: 1;
+            text-align: center;
+            margin-right: 0.8rem;
+        }
+
+        .quote-btn:hover,
+        .get-quote-btn:hover {
+            background: black;
+            transform: translateY(-2px);
+            box-shadow: 0 3px 10px rgba(41, 128, 185, 0.3);
+        }
+
+        .whatsapp-btn {
+            background: var(--whatsapp-color);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            flex-shrink: 0;
+        }
+
+        .whatsapp-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 5px 15px rgba(37, 211, 102, 0.3);
+        }
+
+        /* Image Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: var(--overlay-bg);
+            overflow: auto;
+            transition: opacity 0.3s ease;
+        }
+
+        .modal-content {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100%;
+            padding: 20px;
+        }
+
+        .modal-content img {
+            max-width: 90%;
+            max-height: 90%;
+            object-fit: contain;
+            border-radius: 8px;
+            box-shadow: 0 5px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .close {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            color: white;
+            font-size: 2rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+
+        .close:hover {
+            color: var(--accent-color);
+        }
+
+        /* Responsive Adjustments */
+        @media (max-width: 768px) {
+            .product-section {
+                padding: 0 1rem;
+                margin: 2rem auto;
+            }
+
+            .section-header h2 {
+                font-size: 1.8rem;
+            }
+
+            .features-container {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+                gap: 1.2rem;
+            }
+
+            .feature-image {
+                height: 180px;
+            }
+
+            .product-info {
+                padding: 1.2rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .features-container {
+                grid-template-columns: 1fr;
+            }
+
+            .feature-actions {
+                flex-direction: column;
+                gap: 0.8rem;
+            }
+
+            .quote-btn,
+            .get-quote-btn {
+                width: 100%;
+                margin-right: 0;
+                margin-bottom: 0.5rem;
+            }
+        }
+
+        /* Quote Form Modal Styles */
+        .quote-modal {
+            display: none;
+            position: fixed;
+            z-index: 1001;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            overflow: auto;
+        }
+
+        .quote-modal-content {
+            background-color: #fefefe;
+            margin: 5% auto;
+            padding: 30px;
+            border-radius: 10px;
+            width: 90%;
+            max-width: 600px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            position: relative;
+        }
+
+        .quote-close {
+            position: absolute;
+            top: 15px;
+            right: 25px;
+            color: #aaa;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .quote-close:hover {
+            color: #e74c3c;
+        }
+
+        .quote-form h3 {
+            margin-top: 0;
+            color: #2c3e50;
+            font-size: 1.5rem;
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .quote-form .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .quote-form label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: #2c3e50;
+        }
+
+        .quote-form input,
+        .quote-form textarea,
+        .quote-form select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        .quote-form input:focus,
+        .quote-form textarea:focus,
+        .quote-form select:focus {
+            border-color: #0943a1;
+            outline: none;
+        }
+
+        .quote-form textarea {
+            height: 120px;
+            resize: vertical;
+        }
+
+        .quote-submit-btn {
+            background: #0943a1;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            width: 100%;
+            transition: all 0.3s ease;
+        }
+
+        .quote-submit-btn:hover {
+            background: #07307d;
+        }
+
+        .quote-success {
+            display: none;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .quote-success i {
+            color: #2ecc71;
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .quote-success h3 {
+            color: #2ecc71;
+            margin-bottom: 1rem;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header Section -->
+     <header id="main-header">
+        <div class="container header-container">
+            <div class="logo">
+                <a href="index.html"><i class="fas fa-dumbbell"></i> <span>FlexDeal</span></a>
+            </div>
+            <nav>
+                <ul id="main-nav">
+                    <li><a href="index.html" >HomeFitness </i></a>
+                        <ul class="dropdown-menu mega-menu">
+                            <li>
+                                <h4>Home Fitness Categories</h4>
+                                <ul>
+                                    <li><a href="hometreadmills.html"><i class="fas fa-running"></i> Treadmills</a></li>
+                                    <li><a href="homeEllipticals.html"><i class="fas fa-walking"></i> Ellipticals</a>
+                                    </li>
+                                    <li><a href="homeExercise.html"><i class="fas fa-bicycle"></i> Exercise Bikes</a>
+                                    </li>
+                                    <li><a href="strength.html"><i class="fas fa-dumbbell"></i> Strength and Benches</a>
+                                    </li>
+                                </ul>
+                            </li>
+                            <li class="dropdown-image-box">
+                                <img src="https://files.idyllic.app/files/static/3084905" alt="Home Fitness Equipment">
+                                <div class="dropdown-image-content">
+                                    <h4>Home Gym Solutions</h4>
+                                    <a href="index.html" class="btn">View All</a>
+                                </div>
+                            </li>
+                        </ul>
+                    </li>
+                    <li><a href="gymfitness.html" class="active">GymFitness </i></a>
+                        <ul class="dropdown-menu mega-menu">
+                            <li>
+                                <h4>Commercial Equipment</h4>
+                                <ul>
+                                    <li><a href="gymtreadmills.html"><i class="fas fa-running"></i> Treadmills</a></li>
+                                    <li><a href="gymEllipticals.html"><i class="fas fa-walking"></i> Ellipticals</a>
+                                    </li>
+                                    <li><a href="gymExercise.html"><i class="fas fa-bicycle"></i> Exercise Bikes</a>
+                                    </li>
+                                    <li><a href="rowers.html"><i class="fas fa-water"></i> Rowers</a></li>
+                                    <li><a href="pinloaded.html"><i class="fas fa-weight"></i> Pin Loaded</a></li>
+                                    <li><a href="plateloaded.html"><i class="fas fa-weight"></i> Plate Loaded</a></li>
+                                    <li><a href="benches.html"><i class="fas fa-weight"></i> Benches and Rack</a></li>
+                                    <!-- <li><a href="dumbells.html"><i class="fas fa-weight"></i> Dumbells</a></li> -->
+                                </ul>
+                            </li>
+                            <li class="dropdown-image-box">
+                                <img src="https://img.freepik.com/free-photo/gym-with-indoor-cycling-equipment_23-2149270210.jpg?uid=R202996531&ga=GA1.1.1448600281.1749010097&semt=ais_hybrid&w=740" alt="Commercial Gym Equipment">
+                                <div class="dropdown-image-content">
+                                    <h4>Professional Grade</h4>
+                                    <a href="gymfitness.html" class="btn">View All</a>
+                                </div>
+                            </li>
+                        </ul>
+                    </li>
+                    <li><a href="brands.html" >Brands</a></li>
+                    <li><a href="accessories.html" >Accessories </i></a></li>
+                    <li><a href="wellness.html">Wellness </i></a></li>
+                    <li><a href="about.html">About </i></a>
+                        <!-- <ul class="dropdown-menu">
+                            <li><a href="brands.html#reebok"><i class="fas fa-tag"></i> Reebok</a></li>
+                            <li><a href="brands.html#welcare"><i class="fas fa-tag"></i> Welcare</a></li>
+                            <li><a href="brands.html#firm"><i class="fas fa-tag"></i> Firm</a></li>
+                            <li><a href="brands.html#accunique"><i class="fas fa-tag"></i> Accunique</a></li>
+                            <li><a href="brands.html#accunique"><i class="fas fa-tag"></i> Proiorn</a></li>
+                            <li><a href="brands.html#accunique"><i class="fas fa-tag"></i> Flexdeal</a></li>
+                        </ul> -->
+                    </li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+            <div class="nav-actions">
+                <!-- <div class="search-box">
+                    <input type="text" placeholder="Search products...">
+                    <button><i class="fas fa-search"></i></button>
+                </div>
+                <div class="cart-icon" id="cart-icon">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count">3</span>
+                </div> -->
+                <div class="mobile-menu" id="mobile-menu">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </div> 
+        </div>
+    </header>
+
+    <!-- add product and used the quotation -->
+    <!-- <section>
+    <a href="#" class="get-quote-btn" onclick="openQuoteForm('WC4849I MOTORIZED TREADMILL', 'Rs.67,200.00', 'https://welcarefitness.com/image/cache/catalog/WC4849i-1000x1000.jpg')">Get Quote</a>
+</section> -->
+
+    <!-- Tredmill -->
+    <section class="product-section">
+        <div class="section-header">
+            <h2>Gym Fitness Treadmills</h2>
+            <p></p>
+        </div>
+        <div class="features-container">
+            <!-- Feature 1 -->
+            <div class="feature-card">
+                <div class="feature-image"
+                    onclick="openModal('https://www.maxprofitness.in/cdn/shop/files/1_1_900x.jpg?v=1745659879')">
+                    <img src="https://www.maxprofitness.in/cdn/shop/files/1_1_900x.jpg?v=1745659879" alt="Treadmill">
+                    <div class="image-overlay">
+                        <h3></h3>
+                    </div>
+                    <div class="quick-view">Quick View</div>
+                </div>
+
+                <div class="product-info">
+                    <span class="product-category">Gym Treadmill</span>
+                    <h3>MP722 Motorized Gym Treadmill 4.0 HP AC</h3>
+                    <div class="product-rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star-half-alt"></i>
+                    </div>
+                    <div class="product-price">Rs.26,400.00</div>
+                    <div class="feature-actions">
+                        <a href="#" class="get-quote-btn"
+                            onclick="openQuoteForm('MP722 Motorized Gym Treadmill 4.0 HP AC', 'Rs.26,400.00', 'https://www.maxprofitness.in/cdn/shop/files/1_1_900x.jpg?v=1745659879')">Get
+                            Quote</a>
+                        <a href="https://wa.me/919322582246?text=I'm%2 0interested%20in%20FR20Z%20FLOATRIDE%20TREADMILL"
+                            class="whatsapp-btn">
+                            <i class="fab fa-whatsapp"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Feature 2 -->
+            <div class="feature-card">
+                <div class="feature-image"
+                    onclick="openModal('https://www.maxprofitness.in/cdn/shop/files/MP9003_1_900x.jpg?v=1720866232')">
+                    <img src="https://www.maxprofitness.in/cdn/shop/files/MP9003_1_900x.jpg?v=1720866232"
+                        alt="Treadmill">
+                    <div class="image-overlay">
+                        <h3></h3>
+                    </div>
+                    <div class="quick-view">Quick View</div>
+                </div>
+                <div class="product-info">
+                    <span class="product-category">Gym Treadmill</span>
+                    <h3>MP9003 Motorized Treadmill 4.0 HP AC</h3>
+                    <div class="product-rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star-half-alt"></i>
+                    </div>
+                    <div class="product-price">Rs.33,200.00</div>
+                    <div class="feature-actions">
+                        <a href="#" class="get-quote-btn"
+                            onclick="openQuoteForm('MP9003 Motorized Treadmill 4.0 HP AC', 'Rs.33,200.00', 'https://www.maxprofitness.in/cdn/shop/files/MP9003_1_900x.jpg?v=1720866232')">Get
+                            Quote</a>
+                        <a href="https://wa.me/919322582246?text=I'm%20interested%20in%20FR20Z%20FLOATRIDE%20TREADMILL"
+                            class="whatsapp-btn">
+                            <i class="fab fa-whatsapp"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <!-- Feature 3 -->
+            <div class="feature-card">
+                <div class="feature-image"
+                    onclick="openModal('https://www.maxprofitness.in/cdn/shop/products/MP9002_900x.jpg?v=1680949424')">
+                    <img src="https://www.maxprofitness.in/cdn/shop/products/MP9002_900x.jpg?v=1680949424"
+                        alt="Treadmill">
+                    <div class="image-overlay">
+                        <h3></h3>
+                    </div>
+                    <div class="quick-view">Quick View</div>
+                </div>
+                <div class="product-info">
+                    <span class="product-category">Gym Treadmill</span>
+                    <h3>MP9002 Commercial Treadmill 3 HP AC</h3>
+                    <div class="product-rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star-half-alt"></i>
+                    </div>
+                    <div class="product-price">Rs.41,600.00</div>
+                    <div class="feature-actions">
+                        <a href="#" class="get-quote-btn"
+                            onclick="openQuoteForm('MP9002 Commercial Treadmill 3 HP AC', 'Rs.41,600.00', 'https://www.maxprofitness.in/cdn/shop/products/MP9002_900x.jpg?v=1680949424')">Get
+                            Quote</a>
+                        <a href="https://wa.me/919322582246?text=I'm%20interested%20in%20FR20Z%20FLOATRIDE%20TREADMILL"
+                            class="whatsapp-btn">
+                            <i class="fab fa-whatsapp"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <!-- Feature 4 -->
+            <div class="feature-card">
+                <div class="feature-image"
+                    onclick="openModal('https://welcarefitness.com/image/cache/catalog/WC%209999%20TREADMILL-1000x1000.jpg')">
+                    <img src="https://welcarefitness.com/image/cache/catalog/WC%209999%20TREADMILL-1000x1000.jpg"
+                        alt="Treadmill">
+                    <div class="image-overlay">
+                        <h3></h3>
+                    </div>
+                    <div class="quick-view">Quick View</div>
+                </div>
+                <div class="product-info">
+                    <span class="product-category">Gym Treadmill</span>
+                    <h3>WC9999 SMART TREADMILL</h3>
+                    <div class="product-rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star-half-alt"></i>
+                    </div>
+                    <div class="product-price">Rs.400,000.00</div>
+                    <div class="feature-actions">
+                        <a href="#" class="get-quote-btn"
+                            onclick="openQuoteForm('WC9999 SMART TREADMILL', 'Rs.400,000.00', 'https://welcarefitness.com/image/cache/catalog/WC%209999%20TREADMILL-1000x1000.jpg')">Get
+                            Quote</a>
+                        <a href="https://wa.me/919322582246?text=I'm%20interested%20in%20FR20Z%20FLOATRIDE%20TREADMILL"
+                            class="whatsapp-btn">
+                            <i class="fab fa-whatsapp"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <!-- Feature 5 -->
+            <div class="feature-card">
+                <div class="feature-image"
+                    onclick="openModal('https://welcarefitness.com/image/cache/catalog/WC9999%20TFT%20commercial%20treadmill-1000x1000.jpg')">
+                    <img src="https://welcarefitness.com/image/cache/catalog/WC9999%20TFT%20commercial%20treadmill-1000x1000.jpg"
+                        alt="Treadmill">
+                    <div class="image-overlay">
+                        <h3></h3>
+                    </div>
+                    <div class="quick-view">Quick View</div>
+                </div>
+                <div class="product-info">
+                    <span class="product-category">Gym Treadmill</span>
+                    <h3>WC9999 TFT SMART TREADMILL</h3>
+                    <div class="product-rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star-half-alt"></i>
+                    </div>
+                    <div class="product-price"></div>
+                    <div class="feature-actions">
+                        <a href="#" class="get-quote-btn"
+                            onclick="openQuoteForm('WC9999 TFT SMART TREADMILL', '','https://welcarefitness.com/image/cache/catalog/WC9999%20TFT%20commercial%20treadmill-1000x1000.jpg' )">Get
+                            Quote</a>
+                        <a href="https://wa.me/919322582246?text=I'm%20interested%20in%20FR20Z%20FLOATRIDE%20TREADMILL"
+                            class="whatsapp-btn">
+                            <i class="fab fa-whatsapp"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <!-- Feature 6 -->
+            <div class="feature-card">
+                <div class="feature-image"
+                    onclick="openModal('https://welcarefitness.com/image/cache/catalog/WC9966-1000x1000.jpg')">
+                    <img src="https://welcarefitness.com/image/cache/catalog/WC9966-1000x1000.jpg" alt="Treadmill">
+                    <div class="image-overlay">
+                        <h3></h3>
+                    </div>
+                    <div class="quick-view">Quick View</div>
+                </div>
+                <div class="product-info">
+                    <span class="product-category">Gym Treadmill</span>
+                    <h3>WC9966 MOTORIZED TREADMILL</h3>
+                    <div class="product-rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star-half-alt"></i>
+                    </div>
+                    <div class="product-price"></div>
+                    <div class="feature-actions">
+                        <a href="#" class="get-quote-btn"
+                            onclick="openQuoteForm('WC9966 MOTORIZED TREADMILL', '','https://welcarefitness.com/image/cache/catalog/WC9966-1000x1000.jpg' )">Get
+                            Quote</a>
+                        <a href="https://wa.me/919322582246?text=I'm%20interested%20in%20FR20Z%20FLOATRIDE%20TREADMILL"
+                            class="whatsapp-btn">
+                            <i class="fab fa-whatsapp"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <!-- Feature 7 -->
+            <div class="feature-card">
+                <div class="feature-image"
+                    onclick="openModal('https://welcarefitness.com/image/cache/catalog/WC9955-1000x1000.png')">
+                    <img src="https://welcarefitness.com/image/cache/catalog/WC9955-1000x1000.png" alt="Treadmill">
+                    <div class="image-overlay">
+                        <h3></h3>
+                    </div>
+                    <div class="quick-view">Quick View</div>
+                </div>
+                <div class="product-info">
+                    <span class="product-category">Gym Treadmill</span>
+                    <h3>WC9955 MOTORIZED TREADMILL</h3>
+                    <div class="product-rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star-half-alt"></i>
+                    </div>
+                    <div class="product-price">Rs.272,000.00</div>
+                    <div class="feature-actions">
+                        <a href="#" class="get-quote-btn"
+                            onclick="openQuoteForm('WC9955 MOTORIZED TREADMILL', '','https://welcarefitness.com/image/cache/catalog/WC9955-1000x1000.png' )">Get
+                            Quote</a>
+                        <a href="https://wa.me/919322582246?text=I'm%20interested%20in%20FR20Z%20FLOATRIDE%20TREADMILL"
+                            class="whatsapp-btn">
+                            <i class="fab fa-whatsapp"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <!-- Feature 8 -->
+            <div class="feature-card">
+                <div class="feature-image"
+                    onclick="openModal('https://welcarefitness.com/image/cache/catalog/wc96001-1000x1000.jpg')">
+                    <img src="https://welcarefitness.com/image/cache/catalog/wc96001-1000x1000.jpg" alt="Treadmill">">
+                    <div class="image-overlay">
+                        <h3></h3>
+                    </div>
+                    <div class="quick-view">Quick View</div>
+                </div>
+                <div class="product-info">
+                    <span class="product-category">Gym Treadmill</span>
+                    <h3>WC9911 MOTORIZED TREADMILL</h3>
+                    <div class="product-rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star-half-alt"></i>
+                    </div>
+                    <div class="product-price"></div>
+                    <div class="feature-actions">
+                        <a href="#" class="get-quote-btn"
+                            onclick="openQuoteForm('WC9911 MOTORIZED TREADMILL', '','https://welcarefitness.com/image/cache/catalog/wc96001-1000x1000.jpg' )">Get
+                            Quote</a>
+                        <a href="https://wa.me/919322582246?text=I'm%20interested%20in%20FR20Z%20FLOATRIDE%20TREADMILL"
+                            class="whatsapp-btn">
+                            <i class="fab fa-whatsapp"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <!-- Feature 9 -->
+            <div class="feature-card">
+                <div class="feature-image"
+                    onclick="openModal('https://welcarefitness.com/image/cache/catalog/WC9911t-1000x1000.jpg')">
+                    <img src="https://welcarefitness.com/image/cache/catalog/WC9911t-1000x1000.jpg" alt="Treadmill">
+                    <div class="image-overlay">
+                        <h3></h3>
+                    </div>
+                    <div class="quick-view">Quick View</div>
+                </div>
+                <div class="product-info">
+                    <span class="product-category">Gym Treadmill</span>
+                    <h3>WC9911 MOTORIZED TREADMILL</h3>
+                    <div class="product-rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star-half-alt"></i>
+                    </div>
+                    <div class="product-price"> Rs.216,000.00</div>
+                    <div class="feature-actions">
+                        <a href="#" class="get-quote-btn"
+                            onclick="openQuoteForm('WC9911 MOTORIZED TREADMILL', ' Rs.216,000.00','https://welcarefitness.com/image/cache/catalog/WC9911t-1000x1000.jpg' )">Get
+                            Quote</a>
+                        <a href="https://wa.me/919322582246?text=I'm%20interested%20in%20FR20Z%20FLOATRIDE%20TREADMILL"
+                            class="whatsapp-btn">
+                            <i class="fab fa-whatsapp"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <!-- Feature 10 -->
+            <div class="feature-card">
+                <div class="feature-image"
+                    onclick="openModal('https://welcarefitness.com/image/cache/catalog/WC9944_0004_411f974044f63ee2e4ea2ee132639c4-1000x1000.jpg')">
+                    <img src="https://welcarefitness.com/image/cache/catalog/WC9944_0004_411f974044f63ee2e4ea2ee132639c4-1000x1000.jpg"
+                        alt="Treadmill">
+                    <div class="image-overlay">
+                        <h3></h3>
+                    </div>
+                    <div class="quick-view">Quick View</div>
+                </div>
+                <div class="product-info">
+                    <span class="product-category">Gym Treadmill</span>
+                    <h3>WC9944 MOTORIZED TREADMILL</h3>
+                    <div class="product-rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star-half-alt"></i>
+                    </div>
+                    <div class="product-price"></div>
+                    <div class="feature-actions">
+                        <a href="#" class="get-quote-btn"
+                            onclick="openQuoteForm('WC9944 MOTORIZED TREADMILL', ' ','https://welcarefitness.com/image/cache/catalog/WC9944_0004_411f974044f63ee2e4ea2ee132639c4-1000x1000.jpg' )">Get
+                            Quote</a>
+                        <a href="https://wa.me/919322582246?text=I'm%20interested%20in%20FR20Z%20FLOATRIDE%20TREADMILL"
+                            class="whatsapp-btn">
+                            <i class="fab fa-whatsapp"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <!-- Feature 11 -->
+            <div class="feature-card">
+                <div class="feature-image"
+                    onclick="openModal('https://welcarefitness.com/image/cache/catalog/WC9900%20treadmill-1000x1000.jpg')">
+                    <img src="https://welcarefitness.com/image/cache/catalog/WC9900%20treadmill-1000x1000.jpg"
+                        alt="Treadmill">
+                    <div class="image-overlay">
+                        <h3></h3>
+                    </div>
+                    <div class="quick-view">Quick View</div>
+                </div>
+                <div class="product-info">
+                    <span class="product-category">Gym Treadmill</span>
+                    <h3>WC6011 ELLIPTICAL TRAINER</h3>
+                    <div class="product-rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star-half-alt"></i>
+                    </div>
+                    <div class="product-price"></div>
+                    <div class="feature-actions">
+                        <a href="#" class="get-quote-btn"
+                            onclick="openQuoteForm('WC6011 ELLIPTICAL TRAINER', ' ','https://welcarefitness.com/image/cache/catalog/WC9900%20treadmill-1000x1000.jpg' )">Get
+                            Quote</a>
+                        <a href="https://wa.me/919322582246?text=I'm%20interested%20in%20FR20Z%20FLOATRIDE%20TREADMILL"
+                            class="whatsapp-btn">
+                            <i class="fab fa-whatsapp"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+
+        </div>
+    </section>
+    <!-- Modal -->
+    <div id="imageModal" class="modal">
+        <span class="close" onclick="closeModal()">&times;</span>
+        <div class="modal-content">
+            <img id="modalImage" src="" alt="Product Image">
+        </div>
+    </div>
+
+
+
+    <!-- Quote Form Modal -->
+    <div id="quoteModal" class="quote-modal">
+        <div class="quote-modal-content">
+            <span class="quote-close" onclick="closeQuoteModal()">&times;</span>
+            <form id="quoteForm" class="quote-form" onsubmit="submitQuoteForm(event)">
+                <h3>Request a Quote</h3>
+                <input type="hidden" id="quoteProductName" name="productName">
+                <input type="hidden" id="quoteProductPrice" name="productPrice">
+                <input type="hidden" id="quoteProductImage" name="productImage">
+
+                <div class="form-group">
+                    <label for="quoteName">Full Name*</label>
+                    <input type="text" id="quoteName" name="name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="quoteEmail">Email*</label>
+                    <input type="email" id="quoteEmail" name="email" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="quotePhone">Phone Number*</label>
+                    <input type="tel" id="quotePhone" name="phone" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="quoteCity">City*</label>
+                    <input type="text" id="quoteCity" name="city" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="quoteMessage">Additional Information</label>
+                    <textarea id="quoteMessage" name="message"
+                        placeholder="Any specific requirements or questions..."></textarea>
+                </div>
+
+                <button type="submit" class="quote-submit-btn">Submit Request</button>
+            </form>
+
+            <div id="quoteSuccess" class="quote-success">
+                <i class="fas fa-check-circle"></i>
+                <h3>Thank You!</h3>
+                <p>Your quote request has been submitted successfully.</p>
+                <p>We'll contact you shortly with more details.</p>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Footer -->
+
+    <!-- Footer -->
+ <footer>
+        <div class="container">
+            <div class="footer-container">
+                <div class="footer-about">
+                    <a href="index.html" class="footer-logo"><i class="fas fa-dumbbell"></i> FlexDeal</a>
+                    <p>We're dedicated to providing premium fitness equipment and accessories to help you
+                        achieve your health and wellness goals.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-links">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="index.html">HomeFitness</a></li>
+                        <li><a href="gymfitness.html">GymFitness</a></li>
+                        <li><a href="accessories.html">Accessories</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="contact.html">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div class="footer-contact">
+                    <h3>Contact Us</h3>
+                    <div class="contact-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div>Fatima Nagar Wanowrie Road, Pune-Solapur Road, Near Kalubai Chowk, Pune <br>Flat No: 111,
+                            1st Floor, Inside 93 Avenue, Pune Maharashtra 411022</div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-phone-alt"></i>
+                        <div>+919322582246 </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <div>flexdealfitness@gmail.com</div>
+                    </div>
+                </div>
+            </div>
+            <div class="copyright">
+                &copy; 2025 FlexDeal Fitness. All Rights Reserved. Design by AB Software Solution
+            </div>
+        </div>
+    </footer>
+
+
+</body>
+<script>
+    // Modal functionality
+    function openModal(imageSrc) {
+        const modal = document.getElementById('imageModal');
+        const modalImg = document.getElementById('modalImage');
+        modal.style.display = 'block';
+        modalImg.src = imageSrc;
+    }
+
+    function closeModal() {
+        document.getElementById('imageModal').style.display = 'none';
+    }
+
+    // Close modal when clicking outside the image
+    window.onclick = function (event) {
+        const modal = document.getElementById('imageModal');
+        if (event.target == modal) {
+            modal.style.display = 'none';
+        }
+    }
+</script>
+
+<script>
+    const mobileMenu = document.getElementById('mobile-menu');
+    const mainNav = document.getElementById('main-nav');
+    const navItems = document.querySelectorAll('#main-nav > li');
+
+    mobileMenu.addEventListener('click', () => {
+        mainNav.classList.toggle('active');
+    });
+
+    navItems.forEach(item => {
+        const link = item.querySelector('a');
+        const dropdown = item.querySelector('.dropdown-menu');
+        if (dropdown) {
+            link.addEventListener('click', (e) => {
+                if (window.innerWidth <= 992) {
+                    e.preventDefault();
+                    item.classList.toggle('active');
+                }
+            });
+        }
+    });
+</script>
+
+<script>
+    // Quote Form functionality
+    let currentProduct = {};
+
+    function openQuoteForm(productName, productPrice, productImage) {
+        currentProduct = {
+            name: productName,
+            price: productPrice,
+            image: productImage
+        };
+
+        document.getElementById('quoteProductName').value = productName;
+        document.getElementById('quoteProductPrice').value = productPrice;
+        document.getElementById('quoteProductImage').value = productImage;
+
+        document.getElementById('quoteForm').style.display = 'block';
+        document.getElementById('quoteSuccess').style.display = 'none';
+        document.getElementById('quoteModal').style.display = 'block';
+        document.body.style.overflow = 'hidden';
+    }
+
+    function closeQuoteModal() {
+        document.getElementById('quoteModal').style.display = 'none';
+        document.body.style.overflow = 'auto';
+    }
+
+    function submitQuoteForm(event) {
+        event.preventDefault();
+
+        const formData = {
+            productName: document.getElementById('quoteProductName').value,
+            productPrice: document.getElementById('quoteProductPrice').value,
+            productImage: document.getElementById('quoteProductImage').value,
+            name: document.getElementById('quoteName').value,
+            email: document.getElementById('quoteEmail').value,
+            phone: document.getElementById('quotePhone').value,
+            city: document.getElementById('quoteCity').value,
+            message: document.getElementById('quoteMessage').value
+        };
+
+        // Add to cart (quote requests)
+        addToCart(formData);
+
+        // Show success message
+        document.getElementById('quoteForm').style.display = 'none';
+        document.getElementById('quoteSuccess').style.display = 'block';
+
+        // Reset form
+        document.getElementById('quoteForm').reset();
+
+        // Close modal after 3 seconds
+        setTimeout(() => {
+            closeQuoteModal();
+        }, 3000);
+
+        // Send email notification (simulated)
+        sendEmailNotification(formData);
+    }
+</script>
+
+</html>

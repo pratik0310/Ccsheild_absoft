@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gallery — Cclean Shield</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    :root {
+      --green-deep:  #1B4332;
+      --green-mid:   #2D6A4F;
+      --green-fresh: #52B788;
+      --green-light: #D8F3DC;
+      --green-pale:  #F0FAF3;
+      --slate:       #1E293B;
+      --slate-mid:   #475569;
+      --slate-light: #94A3B8;
+      --white:       #FAFFFE;
+      --card-bg:     #FFFFFF;
+      --radius-sm:   6px;
+      --radius-md:   14px;
+      --radius-lg:   24px;
+      --shadow-sm:   0 2px 8px rgba(27,67,50,.08);
+      --shadow-md:   0 8px 24px rgba(27,67,50,.13);
+      --shadow-lg:   0 20px 48px rgba(27,67,50,.18);
+      --transition:  0.4s cubic-bezier(.4,0,.2,1);
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Inter', sans-serif; background: var(--white); color: var(--slate); padding-top: 80px; overflow-x: hidden; }
+    img { display: block; max-width: 100%; }
+    a { text-decoration: none; color: inherit; }
+    ul { list-style: none; }
+
+    /* HEADER */
+    #main-header { position: fixed; top: 0; left: 0; right: 0; height: 80px; background: var(--green-deep); z-index: 1000; box-shadow: 0 2px 20px rgba(0,0,0,.25); }
+    .header-container { max-width: 1200px; margin: 0 auto; padding: 0 24px; height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .logo a { display: flex; align-items: center; gap: 10px; }
+    .logo-img { height: 40px; width: auto; border-radius: 4px; }
+    .logo-text { font-family: 'Syne', sans-serif; font-size: 1.4rem; font-weight: 800; color: var(--white); letter-spacing: -.3px; }
+    .logo-text span { color: var(--green-fresh); }
+    #main-nav { display: flex; align-items: center; gap: 4px; }
+    #main-nav li a { display: block; padding: 8px 16px; font-size: .9rem; font-weight: 500; color: rgba(255,255,255,.8); border-radius: var(--radius-sm); transition: color var(--transition), background var(--transition); }
+    #main-nav li a:hover { color: var(--white); background: rgba(255,255,255,.12); }
+    #main-nav li a.active { color: var(--green-fresh); background: rgba(255,255,255,.08); }
+    .mobile-menu { display: none; cursor: pointer; color: var(--white); font-size: 1.4rem; padding: 8px; border-radius: var(--radius-sm); background: rgba(255,255,255,.1); border: none; }
+    .mobile-menu:hover { background: rgba(255,255,255,.2); }
+
+    /* PAGE HERO */
+    .page-hero { position: relative; height: 360px; display: flex; align-items: center; justify-content: center; overflow: hidden; text-align: center; }
+    .page-hero-bg { position: absolute; inset: 0; }
+    .page-hero-bg img { width: 100%; height: 100%; object-fit: cover; object-position: center; }
+    .page-hero-overlay { position: absolute; inset: 0; background: linear-gradient(135deg, rgba(27,67,50,.88) 0%, rgba(27,67,50,.65) 50%, rgba(27,67,50,.4) 100%); }
+    .page-hero-content { position: relative; z-index: 2; color: #fff; padding: 0 24px; }
+    .page-hero-eyebrow { display: inline-block; font-size: .7rem; font-weight: 700; letter-spacing: 2.5px; text-transform: uppercase; color: var(--green-fresh); background: rgba(82,183,136,.15); border: 1px solid rgba(82,183,136,.3); padding: 6px 16px; border-radius: 99px; margin-bottom: 16px; animation: fadeUp .5s ease forwards; }
+    .page-hero-content h1 { font-family: 'Syne', sans-serif; font-size: clamp(2rem, 4vw, 3.2rem); font-weight: 800; line-height: 1.1; margin-bottom: 10px; animation: fadeUp .6s ease .1s both; }
+    .page-hero-content h1 em { font-style: normal; color: var(--green-fresh); }
+    .page-hero-content p { font-size: clamp(.85rem, 1.5vw, 1.05rem); color: rgba(255,255,255,.82); line-height: 1.6; max-width: 480px; margin: 0 auto; animation: fadeUp .6s ease .2s both; }
+    .breadcrumb { position: absolute; bottom: 18px; left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 8px; font-size: .75rem; color: rgba(255,255,255,.6); z-index: 2; white-space: nowrap; }
+    .breadcrumb a { color: rgba(255,255,255,.7); transition: color var(--transition); }
+    .breadcrumb a:hover { color: var(--green-fresh); }
+    .breadcrumb .sep { color: var(--green-fresh); }
+    .breadcrumb .current { color: var(--green-fresh); font-weight: 600; }
+
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* LEAF DIVIDER */
+    .leaf-divider { display: flex; align-items: center; justify-content: center; height: 40px; background: var(--white); overflow: hidden; }
+    .leaf-divider svg { width: 100%; max-width: 700px; }
+
+    /* SECTION COMMONS */
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+    section { padding: 72px 0; }
+    .section-label { display: inline-flex; align-items: center; gap: 8px; font-size: .7rem; font-weight: 700; letter-spacing: 2.5px; text-transform: uppercase; color: var(--green-fresh); margin-bottom: 10px; }
+    .section-label::before { content: ''; display: block; width: 20px; height: 2px; background: var(--green-fresh); border-radius: 1px; }
+    .section-title { font-family: 'Syne', sans-serif; font-size: clamp(1.6rem, 3vw, 2.4rem); font-weight: 800; color: var(--green-deep); line-height: 1.15; margin-bottom: 12px; }
+    .section-title span { color: var(--green-fresh); }
+    .section-subtitle { font-size: .95rem; color: var(--slate-mid); line-height: 1.6; max-width: 520px; }
+    .section-header-center { text-align: center; margin-bottom: 48px; }
+    .section-header-center .section-label { justify-content: center; }
+    .section-header-center .section-subtitle { margin: 0 auto; }
+
+    /* ===== WAVE SPLIT CARDS — SMALLER ===== */
+    .transformations-section { background: var(--green-pale); }
+    .ba-grid { 
+      display: grid; 
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); 
+      gap: 24px; 
+    }
+
+    .ba-card {
+      background: var(--card-bg);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      opacity: 0;
+      transform: translateY(30px) scale(0.97);
+      transition: opacity 0.6s cubic-bezier(.4,0,.2,1), 
+                  transform 0.6s cubic-bezier(.4,0,.2,1), 
+                  box-shadow var(--transition);
+      will-change: transform, opacity;
+    }
+    .ba-card.is-visible { opacity: 1; transform: translateY(0) scale(1); }
+    .ba-card:hover { 
+      transform: translateY(-6px) scale(1.01) !important; 
+      box-shadow: var(--shadow-lg); 
+    }
+
+    /* SPLIT REVEAL CONTAINER — SMALLER */
+    .split-reveal {
+      position: relative;
+      width: 100%;
+      height: 280px;
+      overflow: hidden;
+      background: #1a1a2e;
+    }
+
+    .split-before, .split-after {
+      position: absolute;
+      inset: 0;
+    }
+    .split-before img, .split-after img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* ===== WAVE ANIMATION ===== */
+    .split-after {
+      clip-path: inset(0 0 0 50%);
+      animation: waveReveal 4.5s ease-in-out infinite alternate;
+    }
+
+    @keyframes waveReveal {
+      0%   { clip-path: inset(0 0 0 50%); }
+      20%  { clip-path: inset(0 0 0 10%); }
+      45%  { clip-path: inset(0 0 0 75%); }
+      70%  { clip-path: inset(0 0 0 20%); }
+      100% { clip-path: inset(0 0 0 50%); }
+    }
+
+    /* Pulsing divider line */
+    .split-line {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 2.5px;
+      background: rgba(255,255,255,0.85);
+      z-index: 3;
+      box-shadow: 0 0 20px rgba(255,255,255,0.25);
+      animation: linePulse 4.5s ease-in-out infinite alternate;
+    }
+
+    @keyframes linePulse {
+      0%   { left: 50%; }
+      20%  { left: 10%; }
+      45%  { left: 75%; }
+      70%  { left: 20%; }
+      100% { left: 50%; }
+    }
+
+    /* Labels — SMALLER */
+    .badge {
+      position: absolute;
+      top: 12px;
+      padding: 4px 12px;
+      border-radius: 99px;
+      font-size: 0.6rem;
+      font-weight: 700;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      z-index: 4;
+    }
+    .before-badge { 
+      left: 12px; 
+      background: rgba(239,68,68,0.85); 
+      color: #fff; 
+      box-shadow: 0 2px 8px rgba(239,68,68,.3);
+    }
+    .after-badge  { 
+      right: 12px; 
+      background: rgba(45,106,79,0.9); 
+      color: var(--green-light); 
+      box-shadow: 0 2px 8px rgba(27,67,50,.35);
+    }
+
+    /* Progress Bar — SMALLER */
+    .ba-progress-track {
+      height: 4px;
+      background: var(--green-light);
+    }
+    .ba-progress-fill {
+      height: 100%;
+      width: 50%;
+      background: linear-gradient(90deg, #ef4444, var(--green-fresh));
+      animation: progressPulse 4.5s ease-in-out infinite alternate;
+    }
+
+    @keyframes progressPulse {
+      0%   { width: 50%; }
+      20%  { width: 10%; }
+      45%  { width: 75%; }
+      70%  { width: 20%; }
+      100% { width: 50%; }
+    }
+
+    /* Caption — SMALLER */
+    .ba-caption { 
+      display: flex; 
+      justify-content: space-between; 
+      align-items: center; 
+      padding: 12px 18px; 
+      border-top: 2px solid var(--green-light); 
+    }
+    .ba-caption span { 
+      font-size: 0.75rem; 
+      font-weight: 700; 
+      letter-spacing: 0.5px; 
+      text-transform: uppercase; 
+      display: flex; 
+      align-items: center; 
+      gap: 6px; 
+    }
+    .ba-before { color: var(--slate-mid); }
+    .ba-after  { color: var(--green-mid); }
+    .ba-before::before { content: '●'; color: #ef4444; font-size: 0.5rem; }
+    .ba-after::before  { content: '●'; color: var(--green-fresh); font-size: 0.5rem; }
+
+    /* Hover pause */
+    .ba-card:hover .split-after {
+      animation-play-state: paused;
+    }
+    .ba-card:hover .split-line {
+      animation-play-state: paused;
+    }
+    .ba-card:hover .ba-progress-fill {
+      animation-play-state: paused;
+    }
+
+    /* ===== SERVICES IN ACTION ===== */
+    .action-section { background: var(--white); }
+    .action-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 24px; }
+    .action-card { position: relative; height: 320px; border-radius: var(--radius-md); overflow: hidden; box-shadow: var(--shadow-sm); transition: all var(--transition); }
+    .action-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); }
+    .action-card-bg { position: absolute; inset: 0; background-size: cover; background-position: center; transition: transform .6s ease; }
+    .action-card:hover .action-card-bg { transform: scale(1.06); }
+    .action-card-overlay { position: absolute; inset: 0; background: linear-gradient(to top, rgba(27,67,50,.9) 0%, rgba(27,67,50,.3) 50%, transparent 100%); }
+    .action-card-tag { position: absolute; top: 12px; left: 12px; background: var(--green-deep); color: var(--green-fresh); font-size: .6rem; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; padding: 4px 10px; border-radius: 99px; z-index: 2; }
+    .action-card-content { position: absolute; bottom: 0; left: 0; right: 0; padding: 24px 20px; z-index: 2; transform: translateY(50px); transition: transform var(--transition); }
+    .action-card:hover .action-card-content { transform: translateY(0); }
+    .action-card-content h3 { font-family: 'Syne', sans-serif; font-size: 1.1rem; font-weight: 700; color: var(--white); margin-bottom: 8px; }
+    .action-card-content p { font-size: .8rem; color: rgba(255,255,255,.8); line-height: 1.6; margin-bottom: 0; opacity: 0; transition: opacity var(--transition) .05s; }
+    .action-card:hover .action-card-content p { opacity: 1; }
+
+    /* FOOTER */
+    footer { background: var(--slate); color: rgba(255,255,255,.75); padding: 56px 0 28px; }
+    .footer-container { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 40px; margin-bottom: 40px; padding-bottom: 40px; border-bottom: 1px solid rgba(255,255,255,.1); }
+    .footer-logo { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; }
+    .footer-logo .logo-img { height: 32px; border-radius: 4px; }
+    .footer-logo .logo-text { font-family: 'Syne', sans-serif; font-size: 1.2rem; font-weight: 800; color: #fff; }
+    .footer-logo .logo-text span { color: var(--green-fresh); }
+    .footer-about p { font-size: .8rem; line-height: 1.7; margin-bottom: 20px; }
+    .social-links { display: flex; gap: 8px; }
+    .social-links a { width: 32px; height: 32px; border-radius: 50%; background: rgba(255,255,255,.1); display: flex; align-items: center; justify-content: center; color: rgba(255,255,255,.7); font-size: .8rem; transition: all var(--transition); }
+    .social-links a:hover { background: var(--green-fresh); color: var(--green-deep); }
+    .footer-links h3, .footer-contact h3 { font-family: 'Syne', sans-serif; font-size: .85rem; font-weight: 700; color: #fff; margin-bottom: 16px; letter-spacing: .3px; }
+    .footer-links ul li { margin-bottom: 8px; }
+    .footer-links ul li a { font-size: .8rem; color: rgba(255,255,255,.6); transition: color var(--transition); display: flex; align-items: center; gap: 6px; }
+    .footer-links ul li a::before { content: ''; display: block; width: 5px; height: 5px; border-radius: 50%; background: var(--green-fresh); opacity: 0; transition: opacity var(--transition); }
+    .footer-links ul li a:hover { color: var(--green-fresh); }
+    .footer-links ul li a:hover::before { opacity: 1; }
+    .contact-item { display: flex; gap: 10px; margin-bottom: 10px; font-size: .8rem; align-items: flex-start; }
+    .contact-item i { color: var(--green-fresh); margin-top: 2px; flex-shrink: 0; }
+    .copyright { text-align: center; font-size: .75rem; color: rgba(255,255,255,.4); }
+
+    /* RESPONSIVE */
+    @media (max-width: 992px) { 
+      .ba-grid { grid-template-columns: 1fr 1fr; }
+      .split-reveal { height: 250px; }
+      .footer-container { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 768px) {
+      body { padding-top: 70px; }
+      #main-header { height: 70px; }
+      #main-nav { position: fixed; top: 70px; left: 0; right: 0; background: var(--green-deep); flex-direction: column; align-items: stretch; padding: 16px; gap: 4px; max-height: 0; overflow: hidden; transition: max-height .4s ease; box-shadow: 0 10px 20px rgba(0,0,0,.3); }
+      #main-nav.active { max-height: 100vh; overflow-y: auto; }
+      #main-nav li a { padding: 12px 16px; }
+      .mobile-menu { display: flex; align-items: center; justify-content: center; }
+      .page-hero { height: 280px; }
+      .ba-grid { grid-template-columns: 1fr; max-width: 480px; margin: 0 auto; }
+      .split-reveal { height: 240px; }
+      .action-grid { grid-template-columns: 1fr; max-width: 400px; margin: 0 auto; }
+      section { padding: 48px 0; }
+      .section-header-center { margin-bottom: 32px; }
+    }
+    @media (max-width: 576px) {
+      .footer-container { grid-template-columns: 1fr; gap: 28px; }
+      .page-hero { height: 240px; }
+      .split-reveal { height: 200px; }
+      .ba-caption span { font-size: 0.65rem; }
+      .badge { font-size: 0.5rem; padding: 3px 10px; top: 8px; }
+      .ba-grid { max-width: 100%; }
+    }
+  </style>
+</head>
+<body>
+
+<header id="main-header">
+  <div class="container header-container">
+    <div class="logo">
+      <a href="index.html">
+        <img src="assets/img/logo.png" alt="Cclean Shield Logo" class="logo-img" onerror="this.style.display='none'">
+        <span class="logo-text">Cclean<span>Shield</span></span>
+      </a>
+    </div>
+    <nav>
+      <ul id="main-nav">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="gymfitness.html">Services</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="Gallery.html" class="active">Gallery</a></li>
+      </ul>
+    </nav>
+    <div class="nav-actions">
+      <button class="mobile-menu" id="mobile-menu" aria-label="Open menu"><i class="fas fa-bars"></i></button>
+    </div>
+  </div>
+</header>
+
+<section class="page-hero">
+  <div class="page-hero-bg">
+    <img src="https://www.uffizio.com/wp-content/uploads/2024/02/Fleets-1.jpg" alt="Gallery" loading="eager">
+    <div class="page-hero-overlay"></div>
+  </div>
+  <div class="page-hero-content">
+    <span class="page-hero-eyebrow">Our Work in Pictures</span>
+    <h1>The <em>Gallery</em></h1>
+    <p>Real transformations, real results — customised cleaning for every space we touch.</p>
+  </div>
+  <div class="breadcrumb">
+    <a href="index.html">Home</a>
+    <span class="sep"><i class="fas fa-chevron-right" style="font-size:.6rem"></i></span>
+    <span class="current">Gallery</span>
+  </div>
+</section>
+
+<div class="leaf-divider">
+  <svg viewBox="0 0 700 40" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
+    <path d="M0 20 Q175 0 350 20 Q525 40 700 20" stroke="#D8F3DC" stroke-width="2" fill="none"/>
+    <circle cx="350" cy="20" r="4" fill="#52B788"/>
+    <path d="M345 20 Q348 14 350 12 Q352 14 355 20" fill="#52B788" opacity=".6"/>
+    <circle cx="150" cy="12" r="2.5" fill="#52B788" opacity=".4"/>
+    <circle cx="550" cy="28" r="2.5" fill="#52B788" opacity=".4"/>
+    <line x1="0" y1="20" x2="700" y2="20" stroke="#D8F3DC" stroke-width="1" stroke-dasharray="3 6" opacity=".5"/>
+  </svg>
+</div>
+
+<section class="transformations-section">
+  <div class="container">
+    <div class="section-header-center">
+      <span class="section-label">Before &amp; After</span>
+      <h2 class="section-title">Our <span>Transformations</span></h2>
+      <p class="section-subtitle">Watch the transformation unfold — no dragging, just pure visual satisfaction.</p>
+    </div>
+
+    <div class="ba-grid">
+
+      <!-- Card 1 -->
+      <div class="ba-card">
+        <div class="split-reveal">
+          <div class="split-before">
+            <img src="D:\absoft\ccleanshield .com\assets\img\bef1.png" alt="Before">
+            <span class="badge before-badge">Before</span>
+          </div>
+          <div class="split-after">
+            <img src="D:\absoft\ccleanshield .com\assets\img\af1.png" alt="After">
+            <span class="badge after-badge">After</span>
+          </div>
+          <div class="split-line"></div>
+        </div>
+        <div class="ba-progress-track"><div class="ba-progress-fill"></div></div>
+        <div class="ba-caption"><span class="ba-before">Before</span><span class="ba-after">After</span></div>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="ba-card">
+        <div class="split-reveal">
+          <div class="split-before">
+            <img src="D:\absoft\ccleanshield .com\assets\img\bef2.png" alt="Before">
+            <span class="badge before-badge">Before</span>
+          </div>
+          <div class="split-after">
+            <img src="D:\absoft\ccleanshield .com\assets\img\af2.png" alt="After">
+            <span class="badge after-badge">After</span>
+          </div>
+          <div class="split-line"></div>
+        </div>
+        <div class="ba-progress-track"><div class="ba-progress-fill"></div></div>
+        <div class="ba-caption"><span class="ba-before">Before</span><span class="ba-after">After</span></div>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="ba-card">
+        <div class="split-reveal">
+          <div class="split-before">
+            <img src="D:\absoft\ccleanshield .com\assets\img\bef3.png" alt="Before">
+            <span class="badge before-badge">Before</span>
+          </div>
+          <div class="split-after">
+            <img src="D:\absoft\ccleanshield .com\assets\img\af3.png" alt="After">
+            <span class="badge after-badge">After</span>
+          </div>
+          <div class="split-line"></div>
+        </div>
+        <div class="ba-progress-track"><div class="ba-progress-fill"></div></div>
+        <div class="ba-caption"><span class="ba-before">Before</span><span class="ba-after">After</span></div>
+      </div>
+
+      <!-- Card 4 -->
+      <div class="ba-card">
+        <div class="split-reveal">
+          <div class="split-before">
+            <img src="D:\absoft\ccleanshield .com\assets\img\bef4.png" alt="Before">
+            <span class="badge before-badge">Before</span>
+          </div>
+          <div class="split-after">
+            <img src="D:\absoft\ccleanshield .com\assets\img\af4.png" alt="After">
+            <span class="badge after-badge">After</span>
+          </div>
+          <div class="split-line"></div>
+        </div>
+        <div class="ba-progress-track"><div class="ba-progress-fill"></div></div>
+        <div class="ba-caption"><span class="ba-before">Before</span><span class="ba-after">After</span></div>
+      </div>
+
+      <!-- Card 5 -->
+      <div class="ba-card">
+        <div class="split-reveal">
+          <div class="split-before">
+            <img src="D:\absoft\ccleanshield .com\assets\img\bef5.png" alt="Before">
+            <span class="badge before-badge">Before</span>
+          </div>
+          <div class="split-after">
+            <img src="D:\absoft\ccleanshield .com\assets\img\af5.png" alt="After">
+            <span class="badge after-badge">After</span>
+          </div>
+          <div class="split-line"></div>
+        </div>
+        <div class="ba-progress-track"><div class="ba-progress-fill"></div></div>
+        <div class="ba-caption"><span class="ba-before">Before</span><span class="ba-after">After</span></div>
+      </div>
+
+      <!-- Card 6 -->
+      <div class="ba-card">
+        <div class="split-reveal">
+          <div class="split-before">
+            <img src="D:\absoft\ccleanshield .com\assets\img\bef6.png" alt="Before">
+            <span class="badge before-badge">Before</span>
+          </div>
+          <div class="split-after">
+            <img src="D:\absoft\ccleanshield .com\assets\img\af6.png" alt="After">
+            <span class="badge after-badge">After</span>
+          </div>
+          <div class="split-line"></div>
+        </div>
+        <div class="ba-progress-track"><div class="ba-progress-fill"></div></div>
+        <div class="ba-caption"><span class="ba-before">Before</span><span class="ba-after">After</span></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="action-section">
+  <div class="container">
+    <div class="section-header-center">
+      <span class="section-label">In Action</span>
+      <h2 class="section-title">Services <span>In Action</span></h2>
+      <p class="section-subtitle">A closer look at what our teams do every day across commercial, healthcare, and hospitality spaces.</p>
+    </div>
+    <div class="action-grid">
+      <div class="action-card">
+        <div class="action-card-bg" style="background-image:url('https://actioncleaningservices.net/wp-content/uploads/2017/08/action-cleaning-commercial-services.jpg')"></div>
+        <div class="action-card-overlay"></div>
+        <span class="action-card-tag">Commercial</span>
+        <div class="action-card-content"><h3>Commercial Cleaning</h3><p>When we enter a commercial account, we view it as if your customers were looking at your office — clean, professional, impressive.</p></div>
+      </div>
+      <div class="action-card">
+        <div class="action-card-bg" style="background-image:url('https://janiking.co.uk/wp-content/uploads/2022/07/jani-king-hospital-cleaning.jpg')"></div>
+        <div class="action-card-overlay"></div>
+        <span class="action-card-tag">Healthcare</span>
+        <div class="action-card-content"><h3>Healthcare Clinics</h3><p>Patients with weakened immune systems need the highest hygiene standards. Our bio-cleaning protocols protect every person inside.</p></div>
+      </div>
+      <div class="action-card">
+        <div class="action-card-bg" style="background-image:url('https://maintenancewarriors.com/wp-content/uploads/2022/06/iStock-1196060379.jpg')"></div>
+        <div class="action-card-overlay"></div>
+        <span class="action-card-tag">Hospitality</span>
+        <div class="action-card-content"><h3>Hotel Cleaning</h3><p>Cleanliness is paramount to guest satisfaction. Our professional team fills the gap when in-house housekeeping falls short.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer-container">
+      <div class="footer-about">
+        <a href="index.html" class="footer-logo">
+          <img src="assets/img/logo.png" alt="Logo" class="logo-img" onerror="this.style.display='none'">
+          <span class="logo-text">Cclean<span>Shield</span></span>
+        </a>
+        <p>High standard &amp; luxury cleaning service. Eco-friendly solutions for a sustainable tomorrow.</p>
+        <div class="social-links">
+          <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+          <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+          <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+        </div>
+      </div>
+      <div class="footer-links">
+        <h3>Quick Links</h3>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="gymfitness.html">Services</a></li>
+          <li><a href="Gallery.html">Gallery</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-contact">
+        <h3>Contact Us</h3>
+        <div class="contact-item"><i class="fas fa-map-marker-alt"></i><div>Shop No 2,3,4 Ayush Regency, Plot No 53,54,55 Sector 20 Kamothe-Panvel, Navi Mumbai - 410209</div></div>
+        <div class="contact-item"><i class="fas fa-phone-alt"></i><div>+91 9152919955</div></div>
+        <div class="contact-item"><i class="fas fa-envelope"></i><div>info@ccleanshield.com</div></div>
+      </div>
+    </div>
+    <div class="copyright">&copy; 2025 Cclean Shield. All Rights Reserved. Design by AB Software Solution</div>
+  </div>
+</footer>
+
+<script>
+  /* Mobile Menu */
+  const mobileMenu = document.getElementById('mobile-menu');
+  const mainNav = document.getElementById('main-nav');
+  mobileMenu.addEventListener('click', () => mainNav.classList.toggle('active'));
+  document.addEventListener('click', (e) => { if (!e.target.closest('#main-header')) mainNav.classList.remove('active'); });
+
+  /* Scroll-Reveal for Cards */
+  (function () {
+    const cards = document.querySelectorAll('.ba-card');
+    if (!cards.length) return;
+
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const card = entry.target;
+          const idx = Array.from(cards).indexOf(card);
+          card.style.transitionDelay = (idx * 0.1) + 's';
+          card.classList.add('is-visible');
+          obs.unobserve(card);
+        }
+      });
+    }, { threshold: 0.15 });
+
+    cards.forEach(c => obs.observe(c));
+  })();
+
+  /* Active Link Highlight */
+  document.querySelectorAll('#main-nav a').forEach(link => {
+    if (link.getAttribute('href') === 'Gallery.html' || link.getAttribute('href') === '#') {
+      link.classList.add('active');
+    }
+  });
+</script>
+</body>
+</html>
