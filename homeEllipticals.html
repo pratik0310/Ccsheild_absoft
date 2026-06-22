@@ -1,0 +1,1354 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        /* --- Responsive Enhancements for Mobile View --- */
+
+        @media (max-width: 992px) {
+            .header-container {
+                flex-wrap: wrap;
+                padding: 0 1rem;
+                justify-content: space-between;
+            }
+
+            .mobile-menu {
+                display: block;
+                font-size: 1.5rem;
+                cursor: pointer;
+                color: #333;
+            }
+
+            #main-nav {
+                position: absolute;
+                top: 70px;
+                left: 0;
+                width: 100%;
+                background: #fff;
+                flex-direction: column;
+                align-items: flex-start;
+                max-height: 0;
+                overflow: hidden;
+                transition: max-height 0.4s ease;
+                z-index: 999;
+                box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            }
+
+            #main-nav.active {
+                max-height: 100vh;
+            }
+
+            #main-nav>li {
+                width: 100%;
+                border-bottom: 1px solid #eee;
+                padding: 10px 20px;
+            }
+
+            .dropdown-menu,
+            .mega-menu {
+                position: static;
+                display: none;
+                width: 100%;
+                padding: 10px 0;
+                background: #f9f9f9;
+                box-shadow: none;
+            }
+
+            #main-nav>li.active .dropdown-menu {
+                display: block;
+            }
+
+            .search-box {
+                width: 100%;
+                margin-top: 10px;
+            }
+
+            .products-container {
+                flex-direction: column;
+                padding: 0;
+            }
+
+            .product-column {
+                flex: 1 1 100%;
+                max-width: 100%;
+                margin-bottom: 2rem;
+            }
+
+            .footer-container {
+                flex-direction: column;
+                gap: 2rem;
+            }
+
+            .footer-about,
+            .footer-links,
+            .footer-contact {
+                margin-bottom: 30px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .product-image {
+                height: 220px;
+            }
+
+            .product-info h3 {
+                font-size: 1rem;
+                height: auto;
+            }
+
+            .get-quote-btn {
+                font-size: 0.85rem;
+                padding: 10px 12px;
+            }
+
+            .action-icons a {
+                width: 36px;
+                height: 36px;
+                font-size: 0.9rem;
+            }
+
+            .section-header h2 {
+                font-size: 1.5rem;
+            }
+
+            .section-header p {
+                font-size: 0.95rem;
+            }
+        }
+
+        /* Elliptical Products Section - Enhanced CSS */
+        /* Product Section Styles */
+        .product-section {
+            padding: 3rem 1rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 2.5rem;
+        }
+
+        .section-header h2 {
+            font-size: 2.2rem;
+            color: #2c3e50;
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+        }
+
+        .section-header p {
+            color: #7f8c8d;
+            font-size: 1.1rem;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* Products Container */
+        .products-container {
+            display: flex;
+            gap: 1.5rem;
+            padding: 0 1rem;
+        }
+
+        .product-column {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        /* Product Card Styles */
+        .product-card {
+            background: #fff;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            position: relative;
+            border: 1px solid #e0e0e0;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+            border-color: #d5d5d5;
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background: #0943a1;
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            z-index: 2;
+        }
+
+        .product-badge.premium {
+            background: #f39c12;
+        }
+
+        .product-badge.new {
+            background: #2ecc71;
+        }
+
+        .product-badge.top-rated {
+            background: #9b59b6;
+        }
+
+        .product-image {
+            position: relative;
+            height: 250px;
+            overflow: hidden;
+            cursor: pointer;
+            background: #f8f9fa;
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            transition: transform 0.5s ease;
+            padding: 1rem;
+        }
+
+        .product-card:hover .product-image img {
+            transform: scale(1.05);
+        }
+
+        .quick-view {
+            position: absolute;
+            bottom: -40px;
+            left: 0;
+            right: 0;
+            background: rgba(44, 62, 80, 0.9);
+            color: #fff;
+            text-align: center;
+            padding: 10px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            transition: bottom 0.3s ease;
+            z-index: 2;
+        }
+
+        .product-card:hover .quick-view {
+            bottom: 0;
+        }
+
+        .product-info {
+            padding: 1.25rem;
+        }
+
+        .product-category {
+            display: block;
+            color: #e74c3c;
+            font-size: 0.8rem;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .product-info h3 {
+            font-size: 1.15rem;
+            margin: 0 0 0.75rem 0;
+            color: #2c3e50;
+            font-weight: 600;
+            line-height: 1.3;
+            height: 2.8em;
+            overflow: hidden;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+        }
+
+        .product-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.75rem;
+        }
+
+        .product-rating {
+            display: flex;
+            align-items: center;
+        }
+
+        .product-rating i {
+            color: #f1c40f;
+            font-size: 0.85rem;
+            margin-right: 2px;
+        }
+
+        .rating-count {
+            color: #95a5a6;
+            font-size: 0.8rem;
+            margin-left: 8px;
+        }
+
+        .product-stock {
+            font-size: 0.8rem;
+            font-weight: 600;
+            padding: 0.2rem 0.5rem;
+            border-radius: 4px;
+        }
+
+        .in-stock {
+            background: #e8f8f0;
+            color: #27ae60;
+        }
+
+        .low-stock {
+            background: #fef5e7;
+            color: #f39c12;
+        }
+
+        .out-of-stock {
+            background: #fdedec;
+            color: #e74c3c;
+        }
+
+        .product-price {
+            margin-bottom: 1.25rem;
+            position: relative;
+        }
+
+        .current-price {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #2c3e50;
+            margin-right: 0.5rem;
+        }
+
+        .original-price {
+            font-size: 1rem;
+            color: #95a5a6;
+            text-decoration: line-through;
+        }
+
+        .discount-badge {
+            position: absolute;
+            right: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            background: #e74c3c;
+            color: white;
+            padding: 0.2rem 0.5rem;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .product-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .get-quote-btn {
+            background: #0943a1;
+            color: #fff;
+            border: none;
+            padding: 0.65rem 1rem;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.9rem;
+            flex-grow: 1;
+            transition: all 0.3s ease;
+            text-align: center;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .get-quote-btn:hover {
+            background: black;
+            transform: translateY(-2px);
+            box-shadow: 0 3px 8px rgba(231, 76, 60, 0.3);
+        }
+
+        .action-icons {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .compare-btn,
+        .whatsapp-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: #f8f9fa;
+            border-radius: 6px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+            color: #7f8c8d;
+        }
+
+        .compare-btn:hover {
+            background: #ecf0f1;
+            color: #3498db;
+            transform: translateY(-2px);
+        }
+
+        .whatsapp-btn {
+            color: #25D366;
+        }
+
+        .whatsapp-btn:hover {
+            background: #ecf0f1;
+            transform: translateY(-2px);
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            overflow: auto;
+        }
+
+        .modal-content {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100%;
+            padding: 20px;
+        }
+
+        .modal-content img {
+            max-width: 90%;
+            max-height: 90%;
+            object-fit: contain;
+        }
+
+        .close {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            color: #fff;
+            font-size: 35px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .close:hover {
+            color: #e74c3c;
+        }
+
+        /* Quote Form Modal Styles */
+        .quote-modal {
+            display: none;
+            position: fixed;
+            z-index: 1001;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            overflow: auto;
+        }
+
+        .quote-modal-content {
+            background-color: #fefefe;
+            margin: 5% auto;
+            padding: 30px;
+            border-radius: 10px;
+            width: 90%;
+            max-width: 600px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            position: relative;
+        }
+
+        .quote-close {
+            position: absolute;
+            top: 15px;
+            right: 25px;
+            color: #aaa;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .quote-close:hover {
+            color: #e74c3c;
+        }
+
+        .quote-form h3 {
+            margin-top: 0;
+            color: #2c3e50;
+            font-size: 1.5rem;
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .quote-form .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .quote-form label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: #2c3e50;
+        }
+
+        .quote-form input,
+        .quote-form textarea,
+        .quote-form select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        .quote-form input:focus,
+        .quote-form textarea:focus,
+        .quote-form select:focus {
+            border-color: #0943a1;
+            outline: none;
+        }
+
+        .quote-form textarea {
+            height: 120px;
+            resize: vertical;
+        }
+
+        .quote-submit-btn {
+            background: #0943a1;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            width: 100%;
+            transition: all 0.3s ease;
+        }
+
+        .quote-submit-btn:hover {
+            background: #07307d;
+        }
+
+        .quote-success {
+            display: none;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .quote-success i {
+            color: #2ecc71;
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .quote-success h3 {
+            color: #2ecc71;
+            margin-bottom: 1rem;
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 1200px) {
+            .products-container {
+                flex-wrap: wrap;
+            }
+
+            .product-column {
+                flex: 1 1 calc(50% - 1rem);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .section-header h2 {
+                font-size: 1.8rem;
+            }
+
+            .section-header p {
+                font-size: 1rem;
+            }
+
+            .product-info h3 {
+                font-size: 1.05rem;
+                height: 3.6em;
+            }
+
+            .current-price {
+                font-size: 1.2rem;
+            }
+
+            .product-column {
+                flex: 1 1 100%;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .product-image {
+                height: 220px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header Section -->
+     <header id="main-header">
+        <div class="container header-container">
+            <div class="logo">
+                <a href="index.html"><i class="fas fa-dumbbell"></i> <span>FlexDeal</span></a>
+            </div>
+            <nav>
+                <ul id="main-nav">
+                    <li><a href="index.html" class="active">HomeFitness </i></a>
+                        <ul class="dropdown-menu mega-menu">
+                            <li>
+                                <h4>Home Fitness Categories</h4>
+                                <ul>
+                                    <li><a href="hometreadmills.html"><i class="fas fa-running"></i> Treadmills</a></li>
+                                    <li><a href="homeEllipticals.html"><i class="fas fa-walking"></i> Ellipticals</a>
+                                    </li>
+                                    <li><a href="homeExercise.html"><i class="fas fa-bicycle"></i> Exercise Bikes</a>
+                                    </li>
+                                    <li><a href="strength.html"><i class="fas fa-dumbbell"></i> Strength and Benches</a>
+                                    </li>
+                                </ul>
+                            </li>
+                            <li class="dropdown-image-box">
+                                <img src="https://files.idyllic.app/files/static/3084905" alt="Home Fitness Equipment">
+                                <div class="dropdown-image-content">
+                                    <h4>Home Gym Solutions</h4>
+                                    <a href="index.html" class="btn">View All</a>
+                                </div>
+                            </li>
+                        </ul>
+                    </li>
+                    <li><a href="gymfitness.html">GymFitness </i></a>
+                        <ul class="dropdown-menu mega-menu">
+                            <li>
+                                <h4>Commercial Equipment</h4>
+                                <ul>
+                                    <li><a href="gymtreadmills.html"><i class="fas fa-running"></i> Treadmills</a></li>
+                                    <li><a href="gymEllipticals.html"><i class="fas fa-walking"></i> Ellipticals</a>
+                                    </li>
+                                    <li><a href="gymExercise.html"><i class="fas fa-bicycle"></i> Exercise Bikes</a>
+                                    </li>
+                                    <li><a href="rowers.html"><i class="fas fa-water"></i> Rowers</a></li>
+                                    <li><a href="pinloaded.html"><i class="fas fa-weight"></i> Pin Loaded</a></li>
+                                    <li><a href="plateloaded.html"><i class="fas fa-weight"></i> Plate Loaded</a></li>
+                                    <li><a href="benches.html"><i class="fas fa-weight"></i> Benches and Rack</a></li>
+                                    <!-- <li><a href="dumbells.html"><i class="fas fa-weight"></i> Dumbells</a></li> -->
+                                </ul>
+                            </li>
+                            <li class="dropdown-image-box">
+                                <img src="https://img.freepik.com/free-photo/gym-with-indoor-cycling-equipment_23-2149270210.jpg?uid=R202996531&ga=GA1.1.1448600281.1749010097&semt=ais_hybrid&w=740" alt="Commercial Gym Equipment">
+                                <div class="dropdown-image-content">
+                                    <h4>Professional Grade</h4>
+                                    <a href="gymfitness.html" class="btn">View All</a>
+                                </div>
+                            </li>
+                        </ul>
+                    </li>
+                    <li><a href="brands.html" >Brands</a></li>
+                    <li><a href="accessories.html" >Accessories </i></a></li>
+                    <li><a href="wellness.html">Wellness </i></a></li>
+                    <li><a href="about.html">About </i></a>
+                        <!-- <ul class="dropdown-menu">
+                            <li><a href="brands.html#reebok"><i class="fas fa-tag"></i> Reebok</a></li>
+                            <li><a href="brands.html#welcare"><i class="fas fa-tag"></i> Welcare</a></li>
+                            <li><a href="brands.html#firm"><i class="fas fa-tag"></i> Firm</a></li>
+                            <li><a href="brands.html#accunique"><i class="fas fa-tag"></i> Accunique</a></li>
+                            <li><a href="brands.html#accunique"><i class="fas fa-tag"></i> Proiorn</a></li>
+                            <li><a href="brands.html#accunique"><i class="fas fa-tag"></i> Flexdeal</a></li>
+                        </ul> -->
+                    </li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+            <div class="nav-actions">
+                <!-- <div class="search-box">
+                    <input type="text" placeholder="Search products...">
+                    <button><i class="fas fa-search"></i></button>
+                </div>
+                <div class="cart-icon" id="cart-icon">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count">3</span>
+                </div> -->
+                <div class="mobile-menu" id="mobile-menu">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </div> 
+        </div>
+    </header>
+
+    <!-- Elliptical Products Section -->
+    <section class="product-section">
+        <div class="section-header">
+            <h2>Premium Home Ellipticals</h2>
+            <p>Browse our wide selection of high-quality elliptical trainers for your home gym</p>
+        </div>
+
+        <div class="products-container">
+            <!-- Column 1 -->
+            <div class="product-column">
+                <!-- Product 1 -->
+                <div class="product-card">
+                    <div class="product-badge">Best Seller</div>
+                    <div class="product-image"
+                        onclick="openModal('https://welcarefitness.com/image/cache/catalog/WC%206044%20elliptical-1000x1000.jpg')">
+                        <img src="https://welcarefitness.com/image/cache/catalog/WC%206044%20elliptical-1000x1000.jpg"
+                            alt="WC6044 Elliptical Cross Trainer">
+                        <div class="quick-view">Quick View</div>
+                    </div>
+                    <div class="product-info">
+                        <span class="product-category">Home Ellipticals</span>
+                        <h3>WC6044 ELLIPTICAL CROSS TRAINER</h3>
+                        <div class="product-meta">
+                            <div class="product-rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                                <span class="rating-count">(12)</span>
+                            </div>
+                            <div class="product-stock in-stock">In Stock</div>
+                        </div>
+                        <div class="product-price">
+                            <span class="current-price">Rs.26,400.00</span>
+                            <!-- <span class="original-price">Rs.29,900.00</span>
+                            <span class="discount-badge">12% OFF</span> -->
+                        </div>
+                        <div class="product-actions">
+                            <!-- <a href="#quote-form" class="get-quote-btn">Get Quote</a> -->
+                            <a href="#" class="get-quote-btn"
+                                onclick="openQuoteForm('WC6044 ELLIPTICAL CROSS TRAINER', 'Rs.26,400.00', 'https://welcarefitness.com/image/cache/catalog/WC%206044%20elliptical-1000x1000.jpg')">Get
+                                Quote</a>
+                            <div class="action-icons">
+
+                                <a href="https://wa.me/919322582246?text=I'm%20interested%20in%20WC6044%20ELLIPTICAL%20CROSS%20TRAINER"
+                                    class="whatsapp-btn" title="Contact on WhatsApp">
+                                    <i class="fab fa-whatsapp"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 4 -->
+                <div class="product-card">
+                    <div class="product-image"
+                        onclick="openModal('https://welcarefitness.com/image/cache/catalog/WC6888%20elliptical%20cross%20trainer-1000x1000.jpg')">
+                        <img src="https://welcarefitness.com/image/cache/catalog/WC6888%20elliptical%20cross%20trainer-1000x1000.jpg"
+                            alt="WC6888 Elliptical Trainer">
+                        <div class="quick-view">Quick View</div>
+                    </div>
+                    <div class="product-info">
+                        <span class="product-category">Home Ellipticals</span>
+                        <h3>WC6888 ELLIPTICAL TRAINER</h3>
+                        <div class="product-meta">
+                            <div class="product-rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="far fa-star"></i>
+                                <span class="rating-count">(6)</span>
+                            </div>
+                            <div class="product-stock in-stock">In Stock</div>
+                        </div>
+                        <div class="product-price">
+                            <span class="current-price">Rs.41,600.00</span>
+                            <!-- <span class="original-price">Rs.45,000.00</span>
+                            <span class="discount-badge">8% OFF</span> -->
+                        </div>
+                        <div class="product-actions">
+                            <!-- <a href="#quote-form" class="get-quote-btn">Get Quote</a> -->
+                            <a href="#" class="get-quote-btn"
+                                onclick="openQuoteForm('WC6888 ELLIPTICAL TRAINER', 'Rs.41,600.00', 'https://welcarefitness.com/image/cache/catalog/WC6888%20elliptical%20cross%20trainer-1000x1000.jpg')">Get
+                                Quote</a>
+                            <div class="action-icons">
+
+                                <a href="https://wa.me/919322582246?text=I'm%20interested%20in%20WC6888%20ELLIPTICAL%20TRAINER"
+                                    class="whatsapp-btn" title="Contact on WhatsApp">
+                                    <i class="fab fa-whatsapp"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 7 -->
+                <div class="product-card">
+                    <div class="product-image"
+                        onclick="openModal('https://welcarefitness.com/image/cache/catalog/WC6222%20(2)-1000x1000.jpg')">
+                        <img src="https://welcarefitness.com/image/cache/catalog/WC6222%20(2)-1000x1000.jpg"
+                            alt="WC6222 Magnetic Cross Trainer">
+                        <div class="quick-view">Quick View</div>
+                    </div>
+                    <div class="product-info">
+                        <span class="product-category">Home Ellipticals</span>
+                        <h3>WC6222 MAGNETIC CROSS TRAINER</h3>
+                        <div class="product-meta">
+                            <div class="product-rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                                <span class="rating-count">(11)</span>
+                            </div>
+                            <div class="product-stock in-stock">In Stock</div>
+                        </div>
+                        <div class="product-price">
+                            <span class="current-price">Rs.40,000.00</span>
+                            <!-- <span class="original-price">Rs.44,500.00</span>
+                            <span class="discount-badge">10% OFF</span> -->
+                        </div>
+                        <div class="product-actions">
+                            <!-- <a href="#quote-form" class="get-quote-btn">Get Quote</a> -->
+                            <a href="#" class="get-quote-btn"
+                                onclick="openQuoteForm('WC6222 MAGNETIC CROSS TRAINER', 'Rs.40,000.00', 'https://welcarefitness.com/image/cache/catalog/WC6222%20(2)-1000x1000.jpg')">Get
+                                Quote</a>
+                            <div class="action-icons">
+
+                                <a href="https://wa.me/919322582246?text=I'm%20interested%20in%20WC6222%20MAGNETIC%20CROSS%20TRAINER"
+                                    class="whatsapp-btn" title="Contact on WhatsApp">
+                                    <i class="fab fa-whatsapp"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Column 2 -->
+            <div class="product-column">
+                <!-- Product 2 -->
+                <div class="product-card">
+                    <div class="product-image"
+                        onclick="openModal('https://welcarefitness.com/image/cache/catalog/WC%206010%20elliptical-1000x1000.jpg')">
+                        <img src="https://welcarefitness.com/image/cache/catalog/WC%206010%20elliptical-1000x1000.jpg"
+                            alt="WC6010 Elliptical Cross Trainer">
+                        <div class="quick-view">Quick View</div>
+                    </div>
+                    <div class="product-info">
+                        <span class="product-category">Home Ellipticals</span>
+                        <h3>WC6010 ELLIPTICAL CROSS TRAINER</h3>
+                        <div class="product-meta">
+                            <div class="product-rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                                <span class="rating-count">(8)</span>
+                            </div>
+                            <div class="product-stock in-stock">In Stock</div>
+                        </div>
+                        <div class="product-price">
+                            <span class="current-price">Rs.33,200.00</span>
+                            <!-- <span class="original-price">Rs.36,900.00</span>
+                            <span class="discount-badge">10% OFF</span> -->
+                        </div>
+                        <div class="product-actions">
+                            <!-- <a href="#quote-form" class="get-quote-btn">Get Quote</a> -->
+                            <a href="#" class="get-quote-btn"
+                                onclick="openQuoteForm('WC6010 ELLIPTICAL CROSS TRAINER', 'Rs.33,200.00', 'https://welcarefitness.com/image/cache/catalog/WC%206010%20elliptical-1000x1000.jpg')">Get
+                                Quote</a>
+                            <div class="action-icons">
+
+                                <a href="https://wa.me/919322582246?text=I'm%20interested%20in%20WC6010%20ELLIPTICAL%20CROSS%20TRAINER"
+                                    class="whatsapp-btn" title="Contact on WhatsApp">
+                                    <i class="fab fa-whatsapp"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 5 -->
+                <div class="product-card">
+                    <div class="product-badge">Popular</div>
+                    <div class="product-image"
+                        onclick="openModal('https://welcarefitness.com/image/cache/catalog/wc6333-1000x1000.jpg')">
+                        <img src="https://welcarefitness.com/image/cache/catalog/wc6333-1000x1000.jpg"
+                            alt="WC6333 Elliptical Trainer">
+                        <div class="quick-view">Quick View</div>
+                    </div>
+                    <div class="product-info">
+                        <span class="product-category">Home Ellipticals</span>
+                        <h3>WC6333 ELLIPTICAL TRAINER</h3>
+                        <div class="product-meta">
+                            <div class="product-rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                                <span class="rating-count">(9)</span>
+                            </div>
+                            <div class="product-stock in-stock">In Stock</div>
+                        </div>
+                        <div class="product-price">
+                            <span class="current-price">Rs.38,500.00</span>
+                            <!-- <span class="original-price">Rs.42,500.00</span>
+                            <span class="discount-badge">9% OFF</span> -->
+                        </div>
+                        <div class="product-actions">
+                            <!-- <a href="#quote-form" class="get-quote-btn">Get Quote</a> -->
+                            <a href="#" class="get-quote-btn"
+                                onclick="openQuoteForm('WC6333 ELLIPTICAL TRAINER', 'Rs.38,500.00', 'https://welcarefitness.com/image/cache/catalog/wc6333-1000x1000.jpg')">Get
+                                Quote</a>
+                            <div class="action-icons">
+
+                                <a href="https://wa.me/919322582246?text=I'm%20interested%20in%20WC6333%20ELLIPTICAL%20TRAINER"
+                                    class="whatsapp-btn" title="Contact on WhatsApp">
+                                    <i class="fab fa-whatsapp"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 8 -->
+                <div class="product-card">
+                    <div class="product-badge">New</div>
+                    <div class="product-image"
+                        onclick="openModal('https://welcarefitness.com/image/cache/catalog/WC6081-1000x1000.jpg')">
+                        <img src="https://welcarefitness.com/image/cache/catalog/WC6081-1000x1000.jpg"
+                            alt="WC6081 Front Driven Elliptical">
+                        <div class="quick-view">Quick View</div>
+                    </div>
+                    <div class="product-info">
+                        <span class="product-category">Home Ellipticals</span>
+                        <h3>WC6081 FRONT DRIVEN ELLIPTICAL</h3>
+                        <div class="product-meta">
+                            <div class="product-rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="far fa-star"></i>
+                                <span class="rating-count">(7)</span>
+                            </div>
+                            <div class="product-stock in-stock">In Stock</div>
+                        </div>
+                        <div class="product-price">
+                            <span class="current-price">Rs.45,200.00</span>
+                            <!-- <span class="original-price">Rs.49,900.00</span>
+                            <span class="discount-badge">9% OFF</span> -->
+                        </div>
+                        <div class="product-actions">
+                            <!-- <a href="#quote-form" class="get-quote-btn">Get Quote</a> -->
+                            <a href="#" class="get-quote-btn"
+                                onclick="openQuoteForm('WC6081 FRONT DRIVEN ELLIPTICAL', 'Rs.45,200.00', 'https://welcarefitness.com/image/cache/catalog/WC6081-1000x1000.jpg')">Get
+                                Quote</a>
+                            <div class="action-icons">
+
+                                <a href="https://wa.me/919322582246?text=I'm%20interested%20in%20WC6081%20FRONT%20DRIVEN%20ELLIPTICAL"
+                                    class="whatsapp-btn" title="Contact on WhatsApp">
+                                    <i class="fab fa-whatsapp"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Column 3 -->
+            <div class="product-column">
+                <!-- Product 3 -->
+                <div class="product-card">
+                    <div class="product-badge">Top Rated</div>
+                    <div class="product-image"
+                        onclick="openModal('https://welcarefitness.com/image/cache/catalog/WC6020B2-1000x1000.jpg')">
+                        <img src="https://welcarefitness.com/image/cache/catalog/WC6020B2-1000x1000.jpg"
+                            alt="WC6020B Elliptical Cross Trainer">
+                        <div class="quick-view">Quick View</div>
+                    </div>
+                    <div class="product-info">
+                        <span class="product-category">Home Ellipticals</span>
+                        <h3>WC6020B ELLIPTICAL CROSS TRAINER</h3>
+                        <div class="product-meta">
+                            <div class="product-rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <span class="rating-count">(15)</span>
+                            </div>
+                            <div class="product-stock in-stock">In Stock</div>
+                        </div>
+                        <div class="product-price">
+                            <span class="current-price">Rs.41,600.00</span>
+                            <!-- <span class="original-price">Rs.46,900.00</span>
+                            <span class="discount-badge">11% OFF</span> -->
+                        </div>
+                        <div class="product-actions">
+                            <!-- <a href="#quote-form" class="get-quote-btn">Get Quote</a> -->
+                            <a href="#" class="get-quote-btn"
+                                onclick="openQuoteForm('WC6020B ELLIPTICAL CROSS TRAINER', 'Rs.41,600.00', 'https://welcarefitness.com/image/cache/catalog/WC6020B2-1000x1000.jpg')">Get
+                                Quote</a>
+                            <div class="action-icons">
+
+                                <a href="https://wa.me/919322582246?text=I'm%20interested%20in%20WC6020B%20ELLIPTICAL%20CROSS%20TRAINER"
+                                    class="whatsapp-btn" title="Contact on WhatsApp">
+                                    <i class="fab fa-whatsapp"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 6 -->
+                <div class="product-card">
+                    <div class="product-badge">Premium</div>
+                    <div class="product-image"
+                        onclick="openModal('https://welcarefitness.com/image/cache/catalog/E505%20elliptical%20price-1000x1000.jpg')">
+                        <img src="https://welcarefitness.com/image/cache/catalog/E505%20elliptical%20price-1000x1000.jpg"
+                            alt="WCE505 Low Impact Elliptical Trainer">
+                        <div class="quick-view">Quick View</div>
+                    </div>
+                    <div class="product-info">
+                        <span class="product-category">Home Ellipticals</span>
+                        <h3>WCE505 LOW IMPACT ELLIPTICAL TRAINER</h3>
+                        <div class="product-meta">
+                            <div class="product-rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <span class="rating-count">(18)</span>
+                            </div>
+                            <div class="product-stock low-stock">Low Stock</div>
+                        </div>
+                        <div class="product-price">
+                            <span class="current-price">Rs.92,800.00</span>
+                            <!-- <span class="original-price">Rs.99,900.00</span>
+                            <span class="discount-badge">7% OFF</span> -->
+                        </div>
+                        <div class="product-actions">
+                            <!-- <a href="#quote-form" class="get-quote-btn">Get Quote</a> -->
+                            <a href="#" class="get-quote-btn"
+                                onclick="openQuoteForm('WCE505 LOW IMPACT ELLIPTICAL TRAINER', 'Rs.92,800.00', 'https://welcarefitness.com/image/cache/catalog/E505%20elliptical%20price-1000x1000.jpg')">Get
+                                Quote</a>
+                            <div class="action-icons">
+
+                                <a href="https://wa.me/919322582246?text=I'm%20interested%20in%20WCE505%20LOW%20IMPACT%20ELLIPTICAL%20TRAINER"
+                                    class="whatsapp-btn" title="Contact on WhatsApp">
+                                    <i class="fab fa-whatsapp"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 9 -->
+                <div class="product-card">
+                    <div class="product-image"
+                        onclick="openModal('https://welcarefitness.com/image/cache/catalog/6011-1000x1000.jpg')">
+                        <img src="https://welcarefitness.com/image/cache/catalog/6011-1000x1000.jpg"
+                            alt="WC6011 Elliptical Trainer">
+                        <div class="quick-view">Quick View</div>
+                    </div>
+                    <div class="product-info">
+                        <span class="product-category">Home Ellipticals</span>
+                        <h3>WC6011 ELLIPTICAL TRAINER</h3>
+                        <div class="product-meta">
+                            <div class="product-rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                                <span class="rating-count">(10)</span>
+                            </div>
+                            <div class="product-stock in-stock">In Stock</div>
+                        </div>
+                        <div class="product-price">
+                            <span class="current-price">Rs.36,800.00</span>
+                            <!-- <span class="original-price">Rs.40,500.00</span>
+                            <span class="discount-badge">9% OFF</span> -->
+                        </div>
+                        <div class="product-actions">
+                            <!-- <a href="#quote-form" class="get-quote-btn">Get Quote</a> -->
+                            <a href="#" class="get-quote-btn"
+                                onclick="openQuoteForm('WC6011 ELLIPTICAL TRAINER', 'Rs.36,800.00', 'https://welcarefitness.com/image/cache/catalog/6011-1000x1000.jpg')">Get
+                                Quote</a>
+                            <div class="action-icons">
+
+                                <a href="https://wa.me/919322582246?text=I'm%20interested%20in%20WC6011%20ELLIPTICAL%20TRAINER"
+                                    class="whatsapp-btn" title="Contact on WhatsApp">
+                                    <i class="fab fa-whatsapp"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Image Modal -->
+    <div id="imageModal" class="modal">
+        <span class="close" onclick="closeModal()">&times;</span>
+        <div class="modal-content">
+            <img id="modalImage" src="" alt="Enlarged Product Image">
+        </div>
+    </div>
+
+
+    <!-- Quote Form Modal -->
+    <div id="quoteModal" class="quote-modal">
+        <div class="quote-modal-content">
+            <span class="quote-close" onclick="closeQuoteModal()">&times;</span>
+            <form id="quoteForm" class="quote-form" onsubmit="submitQuoteForm(event)">
+                <h3>Request a Quote</h3>
+                <input type="hidden" id="quoteProductName" name="productName">
+                <input type="hidden" id="quoteProductPrice" name="productPrice">
+                <input type="hidden" id="quoteProductImage" name="productImage">
+
+                <div class="form-group">
+                    <label for="quoteName">Full Name*</label>
+                    <input type="text" id="quoteName" name="name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="quoteEmail">Email*</label>
+                    <input type="email" id="quoteEmail" name="email" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="quotePhone">Phone Number*</label>
+                    <input type="tel" id="quotePhone" name="phone" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="quoteCity">City*</label>
+                    <input type="text" id="quoteCity" name="city" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="quoteMessage">Additional Information</label>
+                    <textarea id="quoteMessage" name="message"
+                        placeholder="Any specific requirements or questions..."></textarea>
+                </div>
+
+                <button type="submit" class="quote-submit-btn">Submit Request</button>
+            </form>
+
+            <div id="quoteSuccess" class="quote-success">
+                <i class="fas fa-check-circle"></i>
+                <h3>Thank You!</h3>
+                <p>Your quote request has been submitted successfully.</p>
+                <p>We'll contact you shortly with more details.</p>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-container">
+                <div class="footer-about">
+                    <a href="index.html" class="footer-logo"><i class="fas fa-dumbbell"></i> FlexDeal</a>
+                    <p>We're dedicated to providing premium fitness equipment and accessories to help you
+                        achieve your health and wellness goals.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-links">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="index.html">HomeFitness</a></li>
+                        <li><a href="gymfitness.html">GymFitness</a></li>
+                        <li><a href="accessories.html">Accessories</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="contact.html">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div class="footer-contact">
+                    <h3>Contact Us</h3>
+                    <div class="contact-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div>Fatima Nagar Wanowrie Road, Pune-Solapur Road, Near Kalubai Chowk, Pune <br>Flat No: 111,
+                            1st Floor, Inside 93 Avenue, Pune Maharashtra 411022</div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-phone-alt"></i>
+                        <div>+919322582246 </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <div>flexdealfitness@gmail.com</div>
+                    </div>
+                </div>
+            </div>
+            <div class="copyright">
+                &copy; 2025 FlexDeal Fitness. All Rights Reserved. Design by AB Software Solution
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Modal functionality
+        function openModal(imageSrc) {
+            const modal = document.getElementById('imageModal');
+            const modalImg = document.getElementById('modalImage');
+            modal.style.display = "flex";
+            modalImg.src = imageSrc;
+            document.body.style.overflow = 'hidden'; // Prevent scrolling when modal is open
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('imageModal');
+            modal.style.display = "none";
+            document.body.style.overflow = 'auto'; // Re-enable scrolling
+        }
+
+        // Close modal when clicking outside the image
+        window.onclick = function (event) {
+            const modal = document.getElementById('imageModal');
+            if (event.target == modal) {
+                closeModal();
+            }
+        }
+
+        // Quote Form functionality
+        let currentProduct = {};
+
+        function openQuoteForm(productName, productPrice, productImage) {
+            currentProduct = {
+                name: productName,
+                price: productPrice,
+                image: productImage
+            };
+
+            document.getElementById('quoteProductName').value = productName;
+            document.getElementById('quoteProductPrice').value = productPrice;
+            document.getElementById('quoteProductImage').value = productImage;
+
+            document.getElementById('quoteForm').style.display = 'block';
+            document.getElementById('quoteSuccess').style.display = 'none';
+            document.getElementById('quoteModal').style.display = 'block';
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeQuoteModal() {
+            document.getElementById('quoteModal').style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        function submitQuoteForm(event) {
+            event.preventDefault();
+
+            const formData = {
+                productName: document.getElementById('quoteProductName').value,
+                productPrice: document.getElementById('quoteProductPrice').value,
+                productImage: document.getElementById('quoteProductImage').value,
+                name: document.getElementById('quoteName').value,
+                email: document.getElementById('quoteEmail').value,
+                phone: document.getElementById('quotePhone').value,
+                city: document.getElementById('quoteCity').value,
+                message: document.getElementById('quoteMessage').value
+            };
+
+            // Add to cart (quote requests)
+            addToCart(formData);
+
+            // Show success message
+            document.getElementById('quoteForm').style.display = 'none';
+            document.getElementById('quoteSuccess').style.display = 'block';
+
+            // Reset form
+            document.getElementById('quoteForm').reset();
+
+            // Close modal after 3 seconds
+            setTimeout(() => {
+                closeQuoteModal();
+            }, 3000);
+
+            // Send email notification (simulated)
+            sendEmailNotification(formData);
+        }
+
+
+    </script>
+
+    <script>
+        // Modal functionality
+        function openModal(imageSrc) {
+            document.getElementById('modalImage').src = imageSrc;
+            document.getElementById('imageModal').style.display = 'block';
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            document.getElementById('imageModal').style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        // Close modal when clicking outside the image
+        window.onclick = function (event) {
+            const modal = document.getElementById('imageModal');
+            if (event.target == modal) {
+                closeModal();
+            }
+        }
+    </script>
+    <script>
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mainNav = document.getElementById('main-nav');
+        const navItems = document.querySelectorAll('#main-nav > li');
+
+        // Toggle menu
+        mobileMenu.addEventListener('click', () => {
+            mainNav.classList.toggle('active');
+        });
+
+        // Enable dropdowns on mobile
+        navItems.forEach(item => {
+            const link = item.querySelector('a');
+            const dropdown = item.querySelector('.dropdown-menu');
+            if (dropdown) {
+                link.addEventListener('click', (e) => {
+                    if (window.innerWidth <= 992) {
+                        e.preventDefault();
+                        item.classList.toggle('active');
+                    }
+                });
+            }
+        });
+    </script>
+
+</body>
+
+</html>

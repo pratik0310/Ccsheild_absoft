@@ -1,0 +1,1416 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        @media (max-width: 992px) {
+            .header-container {
+                flex-wrap: wrap;
+                justify-content: space-between;
+                padding: 0 1rem;
+            }
+
+            .mobile-menu {
+                display: block;
+                font-size: 1.5rem;
+                cursor: pointer;
+                color: #333;
+            }
+
+            #main-nav {
+                position: absolute;
+                top: 70px;
+                left: 0;
+                width: 100%;
+                background: #fff;
+                flex-direction: column;
+                align-items: flex-start;
+                max-height: 0;
+                overflow: hidden;
+                transition: max-height 0.4s ease;
+                box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+                z-index: 999;
+            }
+
+            #main-nav.active {
+                max-height: 100vh;
+            }
+
+            #main-nav>li {
+                width: 100%;
+                border-bottom: 1px solid #eee;
+                padding: 10px 20px;
+            }
+
+            .dropdown-menu,
+            .mega-menu {
+                position: static;
+                display: none;
+                width: 100%;
+                padding: 10px 0;
+                background: #f9f9f9;
+                box-shadow: none;
+            }
+
+            #main-nav>li.active .dropdown-menu {
+                display: block;
+            }
+
+            .search-box {
+                width: 100%;
+                margin-top: 10px;
+            }
+
+            .footer-container {
+                flex-direction: column;
+                gap: 2rem;
+            }
+
+            .footer-about,
+            .footer-links,
+            .footer-contact {
+                margin-bottom: 30px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .section {
+                padding: 3rem 0;
+            }
+
+            .section-title h2 {
+                font-size: 1.6rem;
+            }
+
+            .get-quote-btn {
+                font-size: 0.85rem;
+                padding: 10px 14px;
+            }
+
+            .action-icons {
+                gap: 0.5rem;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .product-info h3 {
+                font-size: 1rem;
+            }
+
+            .product-image {
+                height: 200px;
+            }
+
+            .product-actions {
+                flex-direction: column;
+            }
+
+            .get-quote-btn,
+            .action-icons {
+                width: 100%;
+            }
+
+            .whatsapp-btn {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .section-title h2 {
+                font-size: 1.4rem;
+            }
+
+            .section-title p {
+                font-size: 0.95rem;
+            }
+        }
+
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #3498db;
+            --accent-color: #e74c3c;
+            --whatsapp-color: #25D366;
+            --dark-color: #2c3e50;
+            --light-color: #f5f7fa;
+            --text-color: #333;
+            --text-light: #777;
+            --badge-premium: #e67e22;
+            --discount-color: #27ae60;
+            --in-stock: #27ae60;
+            --out-of-stock: #e74c3c;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--light-color);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        /* Section Styles */
+        .section {
+            padding: 4rem 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-title h2 {
+            font-size: 2.2rem;
+            color: var(--dark-color);
+            position: relative;
+            display: inline-block;
+            padding-bottom: 15px;
+            margin-bottom: 1rem;
+        }
+
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            width: 80px;
+            height: 3px;
+            background-color: var(--secondary-color);
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .section-title p {
+            color: var(--text-light);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* Products Grid */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        /* Product Card */
+        .product-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            position: relative;
+            border: 1px solid #e0e0e0;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background: var(--badge-premium);
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            z-index: 2;
+        }
+
+        .badge-new {
+            background: var(--secondary-color);
+        }
+
+        .badge-best-seller {
+            background: var(--accent-color);
+        }
+
+        .badge-sale {
+            background: var(--discount-color);
+        }
+
+        .product-image {
+            position: relative;
+            height: 250px;
+            overflow: hidden;
+            cursor: pointer;
+            background: var(--light-color);
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            transition: transform 0.5s ease;
+            padding: 1rem;
+        }
+
+        .product-card:hover .product-image img {
+            transform: scale(1.05);
+        }
+
+        .quick-view {
+            position: absolute;
+            bottom: -40px;
+            left: 0;
+            right: 0;
+            background: rgba(44, 62, 80, 0.9);
+            color: white;
+            text-align: center;
+            padding: 10px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            transition: bottom 0.3s ease;
+            z-index: 2;
+        }
+
+        .product-card:hover .quick-view {
+            bottom: 0;
+        }
+
+        .product-info {
+            padding: 1.25rem;
+        }
+
+        .product-category {
+            display: block;
+            color: var(--secondary-color);
+            font-size: 0.8rem;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .product-info h3 {
+            font-size: 1.15rem;
+            margin: 0 0 0.75rem 0;
+            color: var(--dark-color);
+            font-weight: 600;
+            line-height: 1.3;
+            height: 2.8em;
+            overflow: hidden;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+        }
+
+        .product-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.75rem;
+        }
+
+        .product-rating {
+            display: flex;
+            align-items: center;
+        }
+
+        .product-rating i {
+            color: #f1c40f;
+            font-size: 0.85rem;
+            margin-right: 2px;
+        }
+
+        .rating-count {
+            color: var(--text-light);
+            font-size: 0.8rem;
+            margin-left: 8px;
+        }
+
+        .product-stock {
+            font-size: 0.8rem;
+            font-weight: 600;
+            padding: 0.2rem 0.5rem;
+            border-radius: 4px;
+        }
+
+        .in-stock {
+            background: #e8f8f0;
+            color: var(--in-stock);
+        }
+
+        .out-of-stock {
+            background: #fdecea;
+            color: var(--out-of-stock);
+        }
+
+        .product-price {
+            margin-bottom: 1.25rem;
+            position: relative;
+        }
+
+        .current-price {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--dark-color);
+            margin-right: 0.5rem;
+        }
+
+        .original-price {
+            font-size: 1rem;
+            color: var(--text-light);
+            text-decoration: line-through;
+        }
+
+        .discount-badge {
+            position: absolute;
+            right: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            background: var(--discount-color);
+            color: white;
+            padding: 0.2rem 0.5rem;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .product-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .get-quote-btn {
+            background: #0943a1;
+            color: white;
+            border: none;
+            padding: 0.65rem 1rem;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.9rem;
+            flex-grow: 1;
+            transition: all 0.3s ease;
+            text-align: center;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .get-quote-btn:hover {
+            background: black;
+            transform: translateY(-2px);
+        }
+
+        .action-icons {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .whatsapp-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: var(--whatsapp-color);
+            border-radius: 6px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+            color: white;
+        }
+
+        .whatsapp-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 3px 8px rgba(37, 211, 102, 0.3);
+        }
+
+
+
+        /* WhatsApp Floating Button */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            background-color: var(--whatsapp-color);
+            color: white;
+            border-radius: 50%;
+            text-align: center;
+            font-size: 30px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+            background-color: #128C7E;
+        }
+
+        /* Quote Form Modal Styles */
+        .quote-modal {
+            display: none;
+            position: fixed;
+            z-index: 1001;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            overflow: auto;
+        }
+
+        .quote-modal-content {
+            background-color: #fefefe;
+            margin: 5% auto;
+            padding: 30px;
+            border-radius: 10px;
+            width: 90%;
+            max-width: 600px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            position: relative;
+        }
+
+        .quote-close {
+            position: absolute;
+            top: 15px;
+            right: 25px;
+            color: #aaa;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .quote-close:hover {
+            color: #e74c3c;
+        }
+
+        .quote-form h3 {
+            margin-top: 0;
+            color: #2c3e50;
+            font-size: 1.5rem;
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .quote-form .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .quote-form label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: #2c3e50;
+        }
+
+        .quote-form input,
+        .quote-form textarea,
+        .quote-form select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        .quote-form input:focus,
+        .quote-form textarea:focus,
+        .quote-form select:focus {
+            border-color: #0943a1;
+            outline: none;
+        }
+
+        .quote-form textarea {
+            height: 120px;
+            resize: vertical;
+        }
+
+        .quote-submit-btn {
+            background: #0943a1;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            width: 100%;
+            transition: all 0.3s ease;
+        }
+
+        .quote-submit-btn:hover {
+            background: #07307d;
+        }
+
+        .quote-success {
+            display: none;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .quote-success i {
+            color: #2ecc71;
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .quote-success h3 {
+            color: #2ecc71;
+            margin-bottom: 1rem;
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            overflow: auto;
+        }
+
+        .modal-content {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100%;
+            padding: 20px;
+        }
+
+        .modal-content img {
+            max-width: 90%;
+            max-height: 90%;
+            object-fit: contain;
+            border-radius: 8px;
+            box-shadow: 0 5px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .close {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            color: white;
+            font-size: 35px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+
+        .close:hover {
+            color: var(--secondary-color);
+        }
+
+        /* Responsive Adjustments */
+        @media (max-width: 992px) {
+            .products-grid {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            }
+        }
+
+        @media (max-width: 768px) {
+            .section {
+                padding: 3rem 0;
+            }
+
+            .section-title h2 {
+                font-size: 1.8rem;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .products-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .product-actions {
+                flex-direction: column;
+            }
+
+            .get-quote-btn {
+                width: 100%;
+            }
+
+            .action-icons {
+                width: 100%;
+                justify-content: space-between;
+            }
+
+            .whatsapp-btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header Section -->
+      <header id="main-header">
+        <div class="container header-container">
+            <div class="logo">
+                <a href="index.html"><i class="fas fa-dumbbell"></i> <span>FlexDeal</span></a>
+            </div>
+            <nav>
+                <ul id="main-nav">
+                    <li><a href="index.html" class="active">HomeFitness </i></a>
+                        <ul class="dropdown-menu mega-menu">
+                            <li>
+                                <h4>Home Fitness Categories</h4>
+                                <ul>
+                                    <li><a href="hometreadmills.html"><i class="fas fa-running"></i> Treadmills</a></li>
+                                    <li><a href="homeEllipticals.html"><i class="fas fa-walking"></i> Ellipticals</a>
+                                    </li>
+                                    <li><a href="homeExercise.html"><i class="fas fa-bicycle"></i> Exercise Bikes</a>
+                                    </li>
+                                    <li><a href="strength.html"><i class="fas fa-dumbbell"></i> Strength and Benches</a>
+                                    </li>
+                                </ul>
+                            </li>
+                            <li class="dropdown-image-box">
+                                <img src="https://files.idyllic.app/files/static/3084905" alt="Home Fitness Equipment">
+                                <div class="dropdown-image-content">
+                                    <h4>Home Gym Solutions</h4>
+                                    <a href="index.html" class="btn">View All</a>
+                                </div>
+                            </li>
+                        </ul>
+                    </li>
+                    <li><a href="gymfitness.html">GymFitness </i></a>
+                        <ul class="dropdown-menu mega-menu">
+                            <li>
+                                <h4>Commercial Equipment</h4>
+                                <ul>
+                                    <li><a href="gymtreadmills.html"><i class="fas fa-running"></i> Treadmills</a></li>
+                                    <li><a href="gymEllipticals.html"><i class="fas fa-walking"></i> Ellipticals</a>
+                                    </li>
+                                    <li><a href="gymExercise.html"><i class="fas fa-bicycle"></i> Exercise Bikes</a>
+                                    </li>
+                                    <li><a href="rowers.html"><i class="fas fa-water"></i> Rowers</a></li>
+                                    <li><a href="pinloaded.html"><i class="fas fa-weight"></i> Pin Loaded</a></li>
+                                    <li><a href="plateloaded.html"><i class="fas fa-weight"></i> Plate Loaded</a></li>
+                                    <li><a href="benches.html"><i class="fas fa-weight"></i> Benches and Rack</a></li>
+                                    <!-- <li><a href="dumbells.html"><i class="fas fa-weight"></i> Dumbells</a></li> -->
+                                </ul>
+                            </li>
+                            <li class="dropdown-image-box">
+                                <img src="https://img.freepik.com/free-photo/gym-with-indoor-cycling-equipment_23-2149270210.jpg?uid=R202996531&ga=GA1.1.1448600281.1749010097&semt=ais_hybrid&w=740" alt="Commercial Gym Equipment">
+                                <div class="dropdown-image-content">
+                                    <h4>Professional Grade</h4>
+                                    <a href="gymfitness.html" class="btn">View All</a>
+                                </div>
+                            </li>
+                        </ul>
+                    </li>
+                    <li><a href="brands.html" >Brands</a></li>
+                    <li><a href="accessories.html" >Accessories </i></a></li>
+                    <li><a href="wellness.html">Wellness </i></a></li>
+                    <li><a href="about.html">About </i></a>
+                        <!-- <ul class="dropdown-menu">
+                            <li><a href="brands.html#reebok"><i class="fas fa-tag"></i> Reebok</a></li>
+                            <li><a href="brands.html#welcare"><i class="fas fa-tag"></i> Welcare</a></li>
+                            <li><a href="brands.html#firm"><i class="fas fa-tag"></i> Firm</a></li>
+                            <li><a href="brands.html#accunique"><i class="fas fa-tag"></i> Accunique</a></li>
+                            <li><a href="brands.html#accunique"><i class="fas fa-tag"></i> Proiorn</a></li>
+                            <li><a href="brands.html#accunique"><i class="fas fa-tag"></i> Flexdeal</a></li>
+                        </ul> -->
+                    </li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+            <div class="nav-actions">
+                <!-- <div class="search-box">
+                    <input type="text" placeholder="Search products...">
+                    <button><i class="fas fa-search"></i></button>
+                </div>
+                <div class="cart-icon" id="cart-icon">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count">3</span>
+                </div> -->
+                <div class="mobile-menu" id="mobile-menu">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </div> 
+        </div>
+    </header>
+
+    <section class="section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Premium Exercise Bikes</h2>
+                <p>Explore our range of high-quality home exercise bikes for your fitness journey</p>
+            </div>
+
+            <div class="products-grid">
+                <!-- Product 1 -->
+                <div class="product-card">
+                    <span class="product-badge badge-new">New</span>
+                    <div class="product-image"
+                        onclick="openModal('https://welcarefitness.com/image/cache/catalog/SD01%20SMART%20AI%20BIKE-1000x1000.jpg')">
+                        <img src="https://welcarefitness.com/image/cache/catalog/SD01%20SMART%20AI%20BIKE-1000x1000.jpg"
+                            alt="SD-01 SMART AI BIKE">
+                        <div class="quick-view">Quick View</div>
+                    </div>
+                    <div class="product-info">
+                        <span class="product-category">Home Exercise Bikes</span>
+                        <h3>SD-01 SMART AI BIKE</h3>
+                        <div class="product-meta">
+                            <div class="product-rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                                <span class="rating-count">(15)</span>
+                            </div>
+                            <div class="product-stock in-stock">In Stock</div>
+                        </div>
+                        <div class="product-price">
+                            <span class="current-price">Rs.64,000.00</span>
+                            <!-- <span class="original-price">Rs.70,000.00</span>
+                            <span class="discount-badge">9% OFF</span> -->
+                        </div>
+                        <div class="product-actions">
+                            <!-- <a href="#quote-form" class="get-quote-btn">Get Quote</a> -->
+                            <a href="#" class="get-quote-btn"
+                                onclick="openQuoteForm('SD-01 SMART AI BIKE', 'Rs.64,000.00', 'https://welcarefitness.com/image/cache/catalog/SD01%20SMART%20AI%20BIKE-1000x1000.jpg')">Get
+                                Quote</a>
+                            <div class="action-icons">
+                                <a href="https://wa.me/919322582246?text=I'm%20interested%20in%20SD-01%20SMART%20AI%20BIKE"
+                                    class="whatsapp-btn" title="Contact on WhatsApp">
+                                    <i class="fab fa-whatsapp"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 2 -->
+                <div class="product-card">
+                    <span class="product-badge badge-best-seller">Best Seller</span>
+                    <div class="product-image"
+                        onclick="openModal('https://welcarefitness.com/image/cache/catalog/wc8777%20upright%20bike-1000x1000.jpg')">
+                        <img src="https://welcarefitness.com/image/cache/catalog/wc8777%20upright%20bike-1000x1000.jpg"
+                            alt="WC8777 UPRIGHT BIKE">
+                        <div class="quick-view">Quick View</div>
+                    </div>
+                    <div class="product-info">
+                        <span class="product-category">Home Exercise Bikes</span>
+                        <h3>WC8777 UPRIGHT BIKE</h3>
+                        <div class="product-meta">
+                            <div class="product-rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <span class="rating-count">(28)</span>
+                            </div>
+                            <div class="product-stock in-stock">In Stock</div>
+                        </div>
+                        <div class="product-price">
+                            <span class="current-price">Rs.14,800.00</span>
+                            <!-- <span class="original-price">Rs.16,500.00</span>
+                            <span class="discount-badge">10% OFF</span> -->
+                        </div>
+                        <div class="product-actions">
+                            <!-- <a href="#quote-form" class="get-quote-btn">Get Quote</a> -->
+                            <a href="#" class="get-quote-btn"
+                                onclick="openQuoteForm('WC8777 UPRIGHT BIKE', 'Rs.14,800.00', 'https://welcarefitness.com/image/cache/catalog/wc8777%20upright%20bike-1000x1000.jpg')">Get
+                                Quote</a>
+                            <div class="action-icons">
+                                <a href="https://wa.me/919322582246?text=I'm%20interested%20in%20WC8777%20UPRIGHT%20BIKE"
+                                    class="whatsapp-btn" title="Contact on WhatsApp">
+                                    <i class="fab fa-whatsapp"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 3 -->
+                <div class="product-card">
+                    <div class="product-image"
+                        onclick="openModal('https://welcarefitness.com/image/cache/catalog/wc8006%20upright%20bike-1000x1000.jpg')">
+                        <img src="https://welcarefitness.com/image/cache/catalog/wc8006%20upright%20bike-1000x1000.jpg"
+                            alt="WC8006 UPRIGHT BIKE">
+                        <div class="quick-view">Quick View</div>
+                    </div>
+                    <div class="product-info">
+                        <span class="product-category">Home Exercise Bikes</span>
+                        <h3>WC8006 UPRIGHT BIKE</h3>
+                        <div class="product-meta">
+                            <div class="product-rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="far fa-star"></i>
+                                <span class="rating-count">(12)</span>
+                            </div>
+                            <div class="product-stock in-stock">In Stock</div>
+                        </div>
+                        <div class="product-price">
+                            <span class="current-price">Rs.24,560.00</span>
+                            <!-- <span class="original-price">Rs.27,000.00</span>
+                            <span class="discount-badge">9% OFF</span> -->
+                        </div>
+                        <div class="product-actions">
+                            <!-- <a href="#quote-form" class="get-quote-btn">Get Quote</a> -->
+                            <a href="#" class="get-quote-btn"
+                                onclick="openQuoteForm('WC8006 UPRIGHT BIKE', 'Rs.24,560.00', 'https://welcarefitness.com/image/cache/catalog/wc8006%20upright%20bike-1000x1000.jpg')">Get
+                                Quote</a>
+                            <div class="action-icons">
+                                <a href="https://wa.me/919322582246?text=I'm%20interested%20in%20WC8006%20UPRIGHT%20BIKE"
+                                    class="whatsapp-btn" title="Contact on WhatsApp">
+                                    <i class="fab fa-whatsapp"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 4 -->
+                <div class="product-card">
+                    <span class="product-badge badge-sale">Sale</span>
+                    <div class="product-image"
+                        onclick="openModal('https://welcarefitness.com/image/cache/catalog/WC4201%20(6)-1000x1000.jpg')">
+                        <img src="https://welcarefitness.com/image/cache/catalog/WC4201%20(6)-1000x1000.jpg"
+                            alt="WC4201 SPIN BIKE">
+                        <div class="quick-view">Quick View</div>
+                    </div>
+                    <div class="product-info">
+                        <span class="product-category">Home Exercise Bikes</span>
+                        <h3>WC4201 SPIN BIKE</h3>
+                        <div class="product-meta">
+                            <div class="product-rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                                <i class="far fa-star"></i>
+                                <span class="rating-count">(8)</span>
+                            </div>
+                            <div class="product-stock in-stock">In Stock</div>
+                        </div>
+                        <div class="product-price">
+                            <span class="current-price">Rs.28,000.00</span>
+                            <!-- <span class="original-price">Rs.32,000.00</span>
+                            <span class="discount-badge">13% OFF</span> -->
+                        </div>
+                        <div class="product-actions">
+                            <!-- <a href="#quote-form" class="get-quote-btn">Get Quote</a> -->
+                            <a href="#" class="get-quote-btn"
+                                onclick="openQuoteForm('WC4201 SPIN BIKE', 'Rs.28,000.00', 'https://welcarefitness.com/image/cache/catalog/WC4201%20(6)-1000x1000.jpg')">Get
+                                Quote</a>
+                            <div class="action-icons">
+                                <a href="https://wa.me/919322582246?text=I'm%20interested%20in%20WC4201%20SPIN%20BIKE"
+                                    class="whatsapp-btn" title="Contact on WhatsApp">
+                                    <i class="fab fa-whatsapp"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 5 -->
+                <div class="product-card">
+                    <div class="product-image"
+                        onclick="openModal('https://welcarefitness.com/image/cache/catalog/4308%20commercial%20spin%20bike-1000x1000.jpg')">
+                        <img src="https://welcarefitness.com/image/cache/catalog/4308%20commercial%20spin%20bike-1000x1000.jpg"
+                            alt="WC4308 COMMERCIAL SPIN BIKE">
+                        <div class="quick-view">Quick View</div>
+                    </div>
+                    <div class="product-info">
+                        <span class="product-category">Home Exercise Bikes</span>
+                        <h3>WC4308 COMMERCIAL SPIN BIKE</h3>
+                        <div class="product-meta">
+                            <div class="product-rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                                <span class="rating-count">(18)</span>
+                            </div>
+                            <div class="product-stock in-stock">In Stock</div>
+                        </div>
+                        <div class="product-price">
+                            <span class="current-price">Rs.76,700.00</span>
+                            <!-- <span class="original-price">Rs.85,000.00</span>
+                            <span class="discount-badge">10% OFF</span> -->
+                        </div>
+                        <div class="product-actions">
+                            <!-- <a href="#quote-form" class="get-quote-btn">Get Quote</a> -->
+                            <a href="#" class="get-quote-btn"
+                                onclick="openQuoteForm('WC4308 COMMERCIAL SPIN BIKE', 'Rs.76,700.00', 'https://welcarefitness.com/image/cache/catalog/4308%20commercial%20spin%20bike-1000x1000.jpg')">Get
+                                Quote</a>
+                            <div class="action-icons">
+                                <a href="https://wa.me/919322582246?text=I'm%20interested%20in%20WC4308%20COMMERCIAL%20SPIN%20BIKE"
+                                    class="whatsapp-btn" title="Contact on WhatsApp">
+                                    <i class="fab fa-whatsapp"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 6 -->
+                <div class="product-card">
+                    <span class="product-badge badge-new">New</span>
+                    <div class="product-image"
+                        onclick="openModal('https://welcarefitness.com/image/cache/catalog/1544-1000x1000.jpg')">
+                        <img src="https://welcarefitness.com/image/cache/catalog/1544-1000x1000.jpg"
+                            alt="WC1544 RECUMBENT BIKE">
+                        <div class="quick-view">Quick View</div>
+                    </div>
+                    <div class="product-info">
+                        <span class="product-category">Home Exercise Bikes</span>
+                        <h3>WC1544 RECUMBENT BIKE</h3>
+                        <div class="product-meta">
+                            <div class="product-rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="far fa-star"></i>
+                                <span class="rating-count">(5)</span>
+                            </div>
+                            <div class="product-stock in-stock">In Stock</div>
+                        </div>
+                        <div class="product-price">
+                            <span class="current-price">Rs.32,500.00</span>
+                            <!-- <span class="original-price">Rs.35,000.00</span>
+                            <span class="discount-badge">7% OFF</span> -->
+                        </div>
+                        <div class="product-actions">
+                            <!-- <a href="#quote-form" class="get-quote-btn">Get Quote</a> -->
+                            <a href="#" class="get-quote-btn"
+                                onclick="openQuoteForm('WC1544 RECUMBENT BIKE', 'Rs.32,500.00', 'https://welcarefitness.com/image/cache/catalog/1544-1000x1000.jpg')">Get
+                                Quote</a>
+                            <div class="action-icons">
+                                <a href="https://wa.me/919322582246?text=I'm%20interested%20in%20WC1544%20RECUMBENT%20BIKE"
+                                    class="whatsapp-btn" title="Contact on WhatsApp">
+                                    <i class="fab fa-whatsapp"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 7 -->
+                <div class="product-card">
+                    <div class="product-image"
+                        onclick="openModal('https://welcarefitness.com/image/cache/catalog/Main%20Slide%20Imags-1000x1000.jpg')">
+                        <img src="https://welcarefitness.com/image/cache/catalog/Main%20Slide%20Imags-1000x1000.jpg"
+                            alt="WC1588 RECUMBENT BIKE">
+                        <div class="quick-view">Quick View</div>
+                    </div>
+                    <div class="product-info">
+                        <span class="product-category">Home Exercise Bikes</span>
+                        <h3>WC1588 RECUMBENT BIKE</h3>
+                        <div class="product-meta">
+                            <div class="product-rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                                <span class="rating-count">(22)</span>
+                            </div>
+                            <div class="product-stock in-stock">In Stock</div>
+                        </div>
+                        <div class="product-price">
+                            <span class="current-price">Rs.43,600.00</span>
+                            <!-- <span class="original-price">Rs.48,000.00</span>
+                            <span class="discount-badge">9% OFF</span> -->
+                        </div>
+                        <div class="product-actions">
+                            <!-- <a href="#quote-form" class="get-quote-btn">Get Quote</a> -->
+                            <a href="#" class="get-quote-btn"
+                                onclick="openQuoteForm('WC1588 RECUMBENT BIKE', 'Rs.43,600.00', 'https://welcarefitness.com/image/cache/catalog/Main%20Slide%20Imags-1000x1000.jpg')">Get
+                                Quote</a>
+                            <div class="action-icons">
+                                <a href="https://wa.me/919322582246?text=I'm%20interested%20in%20WC1588%20RECUMBENT%20BIKE"
+                                    class="whatsapp-btn" title="Contact on WhatsApp">
+                                    <i class="fab fa-whatsapp"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 8 -->
+                <div class="product-card">
+                    <span class="product-badge badge-best-seller">Best Seller</span>
+                    <div class="product-image"
+                        onclick="openModal('https://welcarefitness.com/image/cache/catalog/WC6850-1000x1000.jpg')">
+                        <img src="https://welcarefitness.com/image/cache/catalog/WC6850-1000x1000.jpg"
+                            alt="WC6850 RECUMBENT BIKE">
+                        <div class="quick-view">Quick View</div>
+                    </div>
+                    <div class="product-info">
+                        <span class="product-category">Home Exercise Bikes</span>
+                        <h3>WC6850 RECUMBENT BIKE</h3>
+                        <div class="product-meta">
+                            <div class="product-rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <span class="rating-count">(35)</span>
+                            </div>
+                            <div class="product-stock in-stock">In Stock</div>
+                        </div>
+                        <div class="product-price">
+                            <span class="current-price">Rs.34,400.00</span>
+                            <!-- <span class="original-price">Rs.38,000.00</span>
+                            <span class="discount-badge">9% OFF</span> -->
+                        </div>
+                        <div class="product-actions">
+                            <!-- <a href="#quote-form" class="get-quote-btn">Get Quote</a> -->
+                            <a href="#" class="get-quote-btn"
+                                onclick="openQuoteForm('WC6850 RECUMBENT BIKE', 'Rs.34,400.00', 'https://welcarefitness.com/image/cache/catalog/WC6850-1000x1000.jpg')">Get
+                                Quote</a>
+                            <div class="action-icons">
+                                <a href="https://wa.me/919322582246?text=I'm%20interested%20in%20WC6850%20RECUMBENT%20BIKE"
+                                    class="whatsapp-btn" title="Contact on WhatsApp">
+                                    <i class="fab fa-whatsapp"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 9 -->
+                <div class="product-card">
+                    <div class="product-image"
+                        onclick="openModal('https://welcarefitness.com/image/cache/catalog/Semi%20Commercial%20Recumbent%20Bike%20IR500RB%20RECUMBENT%20BIKE-1000x1000.jpg')">
+                        <img src="https://welcarefitness.com/image/cache/catalog/Semi%20Commercial%20Recumbent%20Bike%20IR500RB%20RECUMBENT%20BIKE-1000x1000.jpg"
+                            alt="IR500RB RECUMBENT BIKE">
+                        <div class="quick-view">Quick View</div>
+                    </div>
+                    <div class="product-info">
+                        <span class="product-category">Home Exercise Bikes</span>
+                        <h3>IR500RB RECUMBENT BIKE</h3>
+                        <div class="product-meta">
+                            <div class="product-rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                                <span class="rating-count">(14)</span>
+                            </div>
+                            <div class="product-stock in-stock">In Stock</div>
+                        </div>
+                        <div class="product-price">
+                            <span class="current-price">Rs.152,220.00</span>
+                            <!-- <span class="original-price">Rs.169,000.00</span>
+                            <span class="discount-badge">10% OFF</span> -->
+                        </div>
+                        <div class="product-actions">
+                            <!-- <a href="#quote-form" class="get-quote-btn">Get Quote</a> -->
+                            <a href="#" class="get-quote-btn"
+                                onclick="openQuoteForm('IR500RB RECUMBENT BIKE', 'Rs.152,220.00', 'https://welcarefitness.com/image/cache/catalog/Semi%20Commercial%20Recumbent%20Bike%20IR500RB%20RECUMBENT%20BIKE-1000x1000.jpg')">Get
+                                Quote</a>
+                            <div class="action-icons">
+                                <a href="https://wa.me/919322582246?text=I'm%20interested%20in%20IR500RB%20RECUMBENT%20BIKE"
+                                    class="whatsapp-btn" title="Contact on WhatsApp">
+                                    <i class="fab fa-whatsapp"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 10 -->
+                <div class="product-card">
+                    <span class="product-badge badge-new">New</span>
+                    <div class="product-image"
+                        onclick="openModal('https://welcarefitness.com/image/cache/catalog/6011-1000x1000.jpg')">
+                        <img src="https://welcarefitness.com/image/cache/catalog/6011-1000x1000.jpg"
+                            alt="WC6011 Elliptical Trainer">
+                        <div class="quick-view">Quick View</div>
+                    </div>
+                    <div class="product-info">
+                        <span class="product-category">Home Exercise Bikes</span>
+                        <h3>WC6011 ELLIPTICAL TRAINER</h3>
+                        <div class="product-meta">
+                            <div class="product-rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                                <span class="rating-count">(10)</span>
+                            </div>
+                            <div class="product-stock in-stock">In Stock</div>
+                        </div>
+                        <div class="product-price">
+                            <span class="current-price">Rs.36,800.00</span>
+                            <!-- <span class="original-price">Rs.40,500.00</span>
+                            <span class="discount-badge">9% OFF</span> -->
+                        </div>
+                        <div class="product-actions">
+                            <!-- <a href="#quote-form" class="get-quote-btn">Get Quote</a> -->
+                            <a href="#" class="get-quote-btn"
+                                onclick="openQuoteForm('WC6011 ELLIPTICAL TRAINER', 'Rs.36,800.00', 'https://welcarefitness.com/image/cache/catalog/6011-1000x1000.jpg')">Get
+                                Quote</a>
+                            <div class="action-icons">
+                                <a href="https://wa.me/919322582246?text=I'm%20interested%20in%20WC6011%20ELLIPTICAL%20TRAINER"
+                                    class="whatsapp-btn" title="Contact on WhatsApp">
+                                    <i class="fab fa-whatsapp"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- WhatsApp Floating Button -->
+    <!-- <a href="https://wa.me/919322582246" class="whatsapp-float" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a> -->
+
+    <!-- Image Modal -->
+    <div id="imageModal" class="modal">
+        <span class="close" onclick="closeModal()">&times;</span>
+        <div class="modal-content">
+            <img id="modalImage" src="" alt="Product Image">
+        </div>
+    </div>
+
+
+    <!-- Quote Form Modal -->
+    <div id="quoteModal" class="quote-modal">
+        <div class="quote-modal-content">
+            <span class="quote-close" onclick="closeQuoteModal()">&times;</span>
+            <form id="quoteForm" class="quote-form" onsubmit="submitQuoteForm(event)">
+                <h3>Request a Quote</h3>
+                <input type="hidden" id="quoteProductName" name="productName">
+                <input type="hidden" id="quoteProductPrice" name="productPrice">
+                <input type="hidden" id="quoteProductImage" name="productImage">
+
+                <div class="form-group">
+                    <label for="quoteName">Full Name*</label>
+                    <input type="text" id="quoteName" name="name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="quoteEmail">Email*</label>
+                    <input type="email" id="quoteEmail" name="email" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="quotePhone">Phone Number*</label>
+                    <input type="tel" id="quotePhone" name="phone" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="quoteCity">City*</label>
+                    <input type="text" id="quoteCity" name="city" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="quoteMessage">Additional Information</label>
+                    <textarea id="quoteMessage" name="message"
+                        placeholder="Any specific requirements or questions..."></textarea>
+                </div>
+
+                <button type="submit" class="quote-submit-btn">Submit Request</button>
+            </form>
+
+            <div id="quoteSuccess" class="quote-success">
+                <i class="fas fa-check-circle"></i>
+                <h3>Thank You!</h3>
+                <p>Your quote request has been submitted successfully.</p>
+                <p>We'll contact you shortly with more details.</p>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Footer -->
+  <footer>
+        <div class="container">
+            <div class="footer-container">
+                <div class="footer-about">
+                    <a href="index.html" class="footer-logo"><i class="fas fa-dumbbell"></i> FlexDeal</a>
+                    <p>We're dedicated to providing premium fitness equipment and accessories to help you
+                        achieve your health and wellness goals.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-links">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="index.html">HomeFitness</a></li>
+                        <li><a href="gymfitness.html">GymFitness</a></li>
+                        <li><a href="accessories.html">Accessories</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="contact.html">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div class="footer-contact">
+                    <h3>Contact Us</h3>
+                    <div class="contact-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div>Fatima Nagar Wanowrie Road, Pune-Solapur Road, Near Kalubai Chowk, Pune <br>Flat No: 111,
+                            1st Floor, Inside 93 Avenue, Pune Maharashtra 411022</div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-phone-alt"></i>
+                        <div>+919322582246 </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <div>flexdealfitness@gmail.com</div>
+                    </div>
+                </div>
+            </div>
+            <div class="copyright">
+                &copy; 2025 FlexDeal Fitness. All Rights Reserved. Design by AB Software Solution
+            </div>
+        </div>
+    </footer>
+
+
+
+    <script>
+        // Modal functionality
+        function openModal(imageSrc) {
+            const modal = document.getElementById('imageModal');
+            const modalImg = document.getElementById('modalImage');
+            modal.style.display = "block";
+            modalImg.src = imageSrc;
+        }
+
+        function closeModal() {
+            document.getElementById('imageModal').style.display = "none";
+        }
+
+        // Close modal when clicking outside the image
+        window.onclick = function (event) {
+            const modal = document.getElementById('imageModal');
+            if (event.target == modal) {
+                modal.style.display = "none";
+            }
+        }
+
+
+        // Quote Form functionality
+        let currentProduct = {};
+
+        function openQuoteForm(productName, productPrice, productImage) {
+            currentProduct = {
+                name: productName,
+                price: productPrice,
+                image: productImage
+            };
+
+            document.getElementById('quoteProductName').value = productName;
+            document.getElementById('quoteProductPrice').value = productPrice;
+            document.getElementById('quoteProductImage').value = productImage;
+
+            document.getElementById('quoteForm').style.display = 'block';
+            document.getElementById('quoteSuccess').style.display = 'none';
+            document.getElementById('quoteModal').style.display = 'block';
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeQuoteModal() {
+            document.getElementById('quoteModal').style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        function submitQuoteForm(event) {
+            event.preventDefault();
+
+            const formData = {
+                productName: document.getElementById('quoteProductName').value,
+                productPrice: document.getElementById('quoteProductPrice').value,
+                productImage: document.getElementById('quoteProductImage').value,
+                name: document.getElementById('quoteName').value,
+                email: document.getElementById('quoteEmail').value,
+                phone: document.getElementById('quotePhone').value,
+                city: document.getElementById('quoteCity').value,
+                message: document.getElementById('quoteMessage').value
+            };
+
+            // Add to cart (quote requests)
+            addToCart(formData);
+
+            // Show success message
+            document.getElementById('quoteForm').style.display = 'none';
+            document.getElementById('quoteSuccess').style.display = 'block';
+
+            // Reset form
+            document.getElementById('quoteForm').reset();
+
+            // Close modal after 3 seconds
+            setTimeout(() => {
+                closeQuoteModal();
+            }, 3000);
+
+            // Send email notification (simulated)
+            sendEmailNotification(formData);
+        }
+    </script>
+    <script>
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mainNav = document.getElementById('main-nav');
+        const navItems = document.querySelectorAll('#main-nav > li');
+
+        mobileMenu.addEventListener('click', () => {
+            mainNav.classList.toggle('active');
+        });
+
+        // For dropdowns on mobile
+        navItems.forEach(item => {
+            const link = item.querySelector('a');
+            const dropdown = item.querySelector('.dropdown-menu');
+            if (dropdown) {
+                link.addEventListener('click', (e) => {
+                    if (window.innerWidth <= 992) {
+                        e.preventDefault();
+                        item.classList.toggle('active');
+                    }
+                });
+            }
+        });
+    </script>
+
+</body>
+
+</html>

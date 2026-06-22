@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Us — Cclean Shield</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    /* ─── TOKENS (same as index) ─────────────────────────── */
+    :root {
+      --green-deep:  #1B4332;
+      --green-mid:   #2D6A4F;
+      --green-fresh: #52B788;
+      --green-light: #D8F3DC;
+      --green-pale:  #F0FAF3;
+      --amber:       #F59E0B;
+      --slate:       #1E293B;
+      --slate-mid:   #475569;
+      --slate-light: #94A3B8;
+      --white:       #FAFFFE;
+      --card-bg:     #FFFFFF;
+      --radius-sm:   6px;
+      --radius-md:   14px;
+      --radius-lg:   24px;
+      --shadow-sm:   0 2px 8px rgba(27,67,50,.08);
+      --shadow-md:   0 8px 24px rgba(27,67,50,.13);
+      --shadow-lg:   0 20px 48px rgba(27,67,50,.18);
+      --transition:  0.32s cubic-bezier(.4,0,.2,1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--white);
+      color: var(--slate);
+      padding-top: 80px;
+      overflow-x: hidden;
+    }
+    img { display: block; max-width: 100%; }
+    a { text-decoration: none; color: inherit; }
+    ul { list-style: none; }
+
+    /* ─── HEADER ─────────────────────────────────────────── */
+    #main-header {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: 80px;
+      background: var(--green-deep);
+      z-index: 1000;
+      box-shadow: 0 2px 20px rgba(0,0,0,.25);
+    }
+    .header-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .logo a { display: flex; align-items: center; gap: 10px; }
+    .logo-img { height: 40px; width: auto; border-radius: 4px; }
+    .logo-text {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: var(--white);
+    }
+    .logo-text span { color: var(--green-fresh); }
+
+    #main-nav { display: flex; align-items: center; gap: 4px; }
+    #main-nav li a {
+      display: block;
+      padding: 8px 16px;
+      font-size: .9rem;
+      font-weight: 500;
+      color: rgba(255,255,255,.8);
+      border-radius: var(--radius-sm);
+      transition: color var(--transition), background var(--transition);
+    }
+    #main-nav li a:hover { color: var(--white); background: rgba(255,255,255,.12); }
+    #main-nav li a.active { color: var(--green-fresh); background: rgba(255,255,255,.08); }
+
+    .mobile-menu {
+      display: none;
+      cursor: pointer;
+      color: var(--white);
+      font-size: 1.4rem;
+      padding: 8px;
+      border-radius: var(--radius-sm);
+      background: rgba(255,255,255,.1);
+      border: none;
+    }
+
+    /* ─── HERO BANNER ────────────────────────────────────── */
+    .hero {
+      position: relative;
+      height: 52vh;
+      min-height: 340px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute; inset: 0;
+      background: url('https://www.uffizio.com/wp-content/uploads/2024/02/Fleets-1.jpg') no-repeat center center/cover;
+    }
+    .hero-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(
+        135deg,
+        rgba(27,67,50,.92) 0%,
+        rgba(27,67,50,.70) 60%,
+        rgba(27,67,50,.45) 100%
+      );
+    }
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 760px;
+      padding: 0 24px;
+    }
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: .72rem;
+      font-weight: 700;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: var(--green-fresh);
+      background: rgba(82,183,136,.15);
+      border: 1px solid rgba(82,183,136,.3);
+      padding: 6px 16px;
+      border-radius: 99px;
+      margin-bottom: 20px;
+      animation: fadeDown .6s ease both;
+    }
+    .hero h1 {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(2.4rem, 5vw, 4rem);
+      font-weight: 800;
+      color: #fff;
+      line-height: 1.1;
+      margin-bottom: 16px;
+      animation: fadeDown .7s ease .1s both;
+    }
+    .hero h1 em { font-style: normal; color: var(--green-fresh); }
+    .hero p {
+      font-size: clamp(.95rem, 2vw, 1.2rem);
+      color: rgba(255,255,255,.82);
+      line-height: 1.6;
+      animation: fadeUp .7s ease .2s both;
+    }
+
+    /* Breadcrumb */
+    .breadcrumb {
+      position: absolute;
+      bottom: 28px; left: 0; right: 0;
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      font-size: .8rem;
+      color: rgba(255,255,255,.55);
+      z-index: 2;
+    }
+    .breadcrumb a { color: var(--green-fresh); transition: opacity var(--transition); }
+    .breadcrumb a:hover { opacity: .75; }
+    .breadcrumb span { color: rgba(255,255,255,.35); }
+
+    @keyframes fadeDown {
+      from { opacity: 0; transform: translateY(-20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ─── LEAF DIVIDER ───────────────────────────────────── */
+    .leaf-divider {
+      display: flex; align-items: center; justify-content: center;
+      height: 60px; background: var(--white); overflow: hidden;
+    }
+    .leaf-divider svg { width: 100%; max-width: 900px; }
+
+    /* ─── CONTAINER / SECTION BASE ───────────────────────── */
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+    .about-content { padding: 96px 0; background: var(--white); }
+
+    .section-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: .72rem;
+      font-weight: 700;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: var(--green-fresh);
+      margin-bottom: 12px;
+    }
+    .section-label::before {
+      content: '';
+      display: block;
+      width: 20px; height: 2px;
+      background: var(--green-fresh);
+      border-radius: 1px;
+    }
+
+    .section-title {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(1.7rem, 3vw, 2.4rem);
+      font-weight: 800;
+      color: var(--green-deep);
+      line-height: 1.2;
+      margin-bottom: 20px;
+      position: relative;
+    }
+    .section-title span { color: var(--green-fresh); }
+
+    /* ─── ABOUT SECTIONS ─────────────────────────────────── */
+    .about-section {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 72px;
+      align-items: center;
+      margin-bottom: 96px;
+    }
+    .about-section:last-child { margin-bottom: 0; }
+    .about-section.reverse { direction: rtl; }
+    .about-section.reverse > * { direction: ltr; }
+
+    /* Image */
+    .about-image {
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+      position: relative;
+    }
+    .about-image img {
+      width: 100%; height: 380px;
+      object-fit: cover;
+      transition: transform .6s ease;
+    }
+    .about-image:hover img { transform: scale(1.04); }
+    .about-image-tag {
+      position: absolute;
+      top: 20px; left: 20px;
+      background: var(--green-deep);
+      color: var(--green-fresh);
+      font-size: .65rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      padding: 5px 12px;
+      border-radius: 99px;
+    }
+
+    /* Text blocks */
+    .about-text {}
+    .quote-block {
+      font-size: 1.1rem;
+      font-style: italic;
+      line-height: 1.8;
+      color: var(--green-deep);
+      font-weight: 500;
+      padding-left: 20px;
+      border-left: 3px solid var(--green-fresh);
+      margin-bottom: 24px;
+    }
+    .body-text {
+      font-size: .94rem;
+      color: var(--slate-mid);
+      line-height: 1.8;
+      margin-bottom: 16px;
+    }
+
+    /* Mission / Values list */
+    .styled-list { margin-top: 8px; }
+    .styled-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 14px 18px;
+      border-radius: var(--radius-sm);
+      background: var(--green-pale);
+      margin-bottom: 10px;
+      font-size: .92rem;
+      color: var(--slate-mid);
+      line-height: 1.5;
+      transition: background var(--transition), transform var(--transition);
+    }
+    .styled-list li:hover {
+      background: var(--green-light);
+      transform: translateX(4px);
+    }
+    .styled-list li .list-icon {
+      width: 28px; height: 28px;
+      background: var(--green-mid);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      color: #fff;
+      font-size: .72rem;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    /* Values chips */
+    .values-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-top: 8px;
+    }
+    .value-chip {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 16px 18px;
+      border-radius: var(--radius-md);
+      background: var(--green-pale);
+      border: 1px solid var(--green-light);
+      transition: all var(--transition);
+    }
+    .value-chip:hover {
+      background: var(--green-light);
+      border-color: var(--green-fresh);
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-sm);
+    }
+    .value-chip .chip-icon {
+      width: 36px; height: 36px;
+      background: var(--green-deep);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--green-fresh);
+      font-size: .85rem;
+      flex-shrink: 0;
+    }
+    .value-chip span {
+      font-size: .875rem;
+      font-weight: 600;
+      color: var(--green-deep);
+    }
+
+    /* ─── ANIMATION ──────────────────────────────────────── */
+    .animated-section {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity .65s ease, transform .65s ease;
+    }
+    .animated-section.visible { opacity: 1; transform: translateY(0); }
+
+    .fade-in-left  { opacity: 0; transform: translateX(-28px); transition: opacity .65s ease, transform .65s ease; }
+    .fade-in-right { opacity: 0; transform: translateX(28px);  transition: opacity .65s ease .1s, transform .65s ease .1s; }
+    .scale-in      { opacity: 0; transform: scale(.96);         transition: opacity .65s ease, transform .65s ease; }
+    .slide-in-left { opacity: 0; transform: translateX(-40px);  transition: opacity .65s ease, transform .65s ease; }
+    .rotate-in     { opacity: 0; transform: rotate(-4deg);      transition: opacity .65s ease, transform .65s ease; }
+    .bounce-in     { opacity: 0; transform: scale(.9);          transition: opacity .65s ease, transform .65s cubic-bezier(.68,-.55,.265,1.55); }
+
+    .animated-section.visible .fade-in-left,
+    .animated-section.visible .fade-in-right,
+    .animated-section.visible .scale-in,
+    .animated-section.visible .slide-in-left,
+    .animated-section.visible .rotate-in,
+    .animated-section.visible .bounce-in { opacity: 1; transform: none; }
+
+    /* ─── FOOTER ─────────────────────────────────────────── */
+    footer {
+      background: var(--slate);
+      color: rgba(255,255,255,.75);
+      padding: 72px 0 32px;
+    }
+    .footer-container {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 48px;
+      margin-bottom: 56px;
+      padding-bottom: 48px;
+      border-bottom: 1px solid rgba(255,255,255,.1);
+    }
+    .footer-logo { display: flex; align-items: center; gap: 10px; margin-bottom: 20px; }
+    .footer-logo .logo-img { height: 36px; border-radius: 4px; }
+    .footer-logo .logo-text { font-family: 'Syne', sans-serif; font-size: 1.3rem; font-weight: 800; color: #fff; }
+    .footer-logo .logo-text span { color: var(--green-fresh); }
+    .footer-about p { font-size: .875rem; line-height: 1.7; margin-bottom: 24px; }
+    .social-links { display: flex; gap: 10px; }
+    .social-links a {
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      background: rgba(255,255,255,.1);
+      display: flex; align-items: center; justify-content: center;
+      color: rgba(255,255,255,.7);
+      font-size: .85rem;
+      transition: all var(--transition);
+    }
+    .social-links a:hover { background: var(--green-fresh); color: var(--green-deep); }
+    .footer-links h3, .footer-contact h3 {
+      font-family: 'Syne', sans-serif;
+      font-size: .95rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 20px;
+    }
+    .footer-links ul li { margin-bottom: 10px; }
+    .footer-links ul li a {
+      font-size: .875rem;
+      color: rgba(255,255,255,.6);
+      transition: color var(--transition);
+      display: flex; align-items: center; gap: 6px;
+    }
+    .footer-links ul li a::before {
+      content: '';
+      display: block;
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--green-fresh);
+      opacity: 0;
+      transition: opacity var(--transition);
+    }
+    .footer-links ul li a:hover { color: var(--green-fresh); }
+    .footer-links ul li a:hover::before { opacity: 1; }
+    .contact-item { display: flex; gap: 12px; margin-bottom: 14px; font-size: .875rem; align-items: flex-start; }
+    .contact-item i { color: var(--green-fresh); margin-top: 3px; flex-shrink: 0; }
+    .copyright { text-align: center; font-size: .8rem; color: rgba(255,255,255,.4); }
+
+    /* ─── RESPONSIVE ─────────────────────────────────────── */
+    @media (max-width: 992px) {
+      .about-section { grid-template-columns: 1fr; gap: 40px; }
+      .about-section.reverse { direction: ltr; }
+      .values-grid { grid-template-columns: 1fr 1fr; }
+      .footer-container { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 768px) {
+      body { padding-top: 70px; }
+      #main-header { height: 70px; }
+      #main-nav {
+        position: fixed;
+        top: 70px; left: 0; right: 0;
+        background: var(--green-deep);
+        flex-direction: column;
+        align-items: stretch;
+        padding: 16px;
+        gap: 4px;
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height .4s ease;
+        box-shadow: 0 10px 20px rgba(0,0,0,.3);
+      }
+      #main-nav.active { max-height: 100vh; overflow-y: auto; }
+      #main-nav li a { padding: 12px 16px; }
+      .mobile-menu { display: flex; align-items: center; justify-content: center; }
+      .about-image img { height: 280px; }
+      .values-grid { grid-template-columns: 1fr; }
+      .about-content { padding: 64px 0; }
+      .about-section { margin-bottom: 64px; }
+    }
+    @media (max-width: 576px) {
+      .footer-container { grid-template-columns: 1fr; gap: 32px; }
+      .hero h1 { font-size: 2.2rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ─── HEADER ──────────────────────────────────────── -->
+<header id="main-header">
+  <div class="container header-container">
+    <div class="logo">
+      <a href="index.html">
+        <img src="assets/img/logo.png" alt="Cclean Shield Logo" class="logo-img" onerror="this.style.display='none'">
+        <span class="logo-text">Cclean<span>Shield</span></span>
+      </a>
+    </div>
+    <nav>
+      <ul id="main-nav">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html" class="active">About</a></li>
+        <li><a href="gymfitness.html">Services</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="Gallery.html">Gallery</a></li>
+      </ul>
+    </nav>
+    <div class="nav-actions">
+      <button class="mobile-menu" id="mobile-menu" aria-label="Open menu">
+        <i class="fas fa-bars"></i>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- ─── HERO BANNER ─────────────────────────────────── -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <span class="hero-eyebrow"><i class="fas fa-leaf"></i> Our Story</span>
+    <h1>About <em>Cclean Shield</em></h1>
+    <p>Clean and green is our perfect dream — building a healthier India, one community at a time.</p>
+  </div>
+  <div class="breadcrumb">
+    <a href="index.html">Home</a>
+    <span>/</span>
+    <span style="color:rgba(255,255,255,.75)">About Us</span>
+  </div>
+</section>
+
+<!-- ─── LEAF DIVIDER ────────────────────────────────── -->
+<div class="leaf-divider">
+  <svg viewBox="0 0 900 60" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
+    <path d="M0 30 Q225 0 450 30 Q675 60 900 30" stroke="#D8F3DC" stroke-width="2" fill="none"/>
+    <circle cx="450" cy="30" r="5" fill="#52B788"/>
+    <path d="M444 30 Q448 22 450 18 Q452 22 456 30" fill="#52B788" opacity=".6"/>
+    <circle cx="200" cy="18" r="3" fill="#52B788" opacity=".4"/>
+    <circle cx="700" cy="42" r="3" fill="#52B788" opacity=".4"/>
+    <line x1="0" y1="30" x2="900" y2="30" stroke="#D8F3DC" stroke-width="1" stroke-dasharray="4 8" opacity=".5"/>
+  </svg>
+</div>
+
+<!-- ─── ABOUT CONTENT ────────────────────────────────── -->
+<section class="about-content" id="our-story">
+  <div class="container">
+
+    <!-- Who We Are -->
+    <div class="about-section animated-section">
+      <div class="about-text fade-in-left">
+        <span class="section-label">Who We Are</span>
+        <h2 class="section-title">Transforming <span>Waste</span> Into Opportunity</h2>
+        <p class="quote-block">
+          Cclean Shield is a professional waste management company committed to building a cleaner, greener, and healthier environment.
+        </p>
+        <p class="body-text">Founded with the vision of transforming how waste is handled in urban and rural areas, we offer innovative and sustainable solutions for solid waste management. We specialize in door-to-door collection, segregation, recycling, composting, and safe disposal.</p>
+        <p class="body-text">At Cclean Shield, we believe that waste is not just garbage — it's a resource when managed responsibly. Through our services, we create awareness, promote cleanliness, and empower communities to adopt zero-waste lifestyles.</p>
+      </div>
+      <div class="about-image scale-in">
+        <img src="https://images.unsplash.com/flagged/photo-1572213426852-0e4ed8f41ff6?w=600&auto=format&fit=crop&q=60" alt="Our Story" loading="lazy">
+        <span class="about-image-tag">Est. 2015</span>
+      </div>
+    </div>
+
+    <!-- Vision -->
+    <div class="about-section reverse animated-section">
+      <div class="about-text fade-in-right">
+        <span class="section-label">Our Vision</span>
+        <h2 class="section-title">A <span>Cleaner India</span>, Our North Star</h2>
+        <p class="body-text">To be a leading force in sustainable waste management — inspiring a cleaner India through innovation, responsibility, and community engagement.</p>
+        <p class="body-text">We envision a future where every household, institution, and business treats waste as a resource, and where clean streets reflect a culture of civic pride and environmental responsibility.</p>
+      </div>
+      <div class="about-image slide-in-left">
+        <img src="https://wastevision.com/wp-content/themes/wastevision/assets/images/waste-vision-square.jpg" alt="Our Vision" loading="lazy">
+        <span class="about-image-tag">Vision 2030</span>
+      </div>
+    </div>
+
+    <!-- Mission -->
+    <div class="about-section animated-section">
+      <div class="about-text fade-in-left">
+        <span class="section-label">Our Mission</span>
+        <h2 class="section-title">What Drives <span>Every Action</span> We Take</h2>
+        <ul class="styled-list">
+          <li class="list-item">
+            <span class="list-icon"><i class="fas fa-truck"></i></span>
+            Provide efficient and reliable waste management services to every doorstep
+          </li>
+          <li class="list-item">
+            <span class="list-icon"><i class="fas fa-recycle"></i></span>
+            Reduce environmental impact through recycling and composting initiatives
+          </li>
+          <li class="list-item">
+            <span class="list-icon"><i class="fas fa-users"></i></span>
+            Educate and involve citizens in responsible, sustainable waste practices
+          </li>
+          <li class="list-item">
+            <span class="list-icon"><i class="fas fa-flag"></i></span>
+            Support government initiatives like Swachh Bharat Abhiyan
+          </li>
+        </ul>
+      </div>
+      <div class="about-image rotate-in">
+        <img src="https://wastemission.com/wp-content/uploads/2024/02/Waste-Mission-9663.jpg" alt="Our Mission" loading="lazy">
+        <span class="about-image-tag">Mission</span>
+      </div>
+    </div>
+
+    <!-- Values -->
+    <div class="about-section reverse animated-section">
+      <div class="about-text fade-in-right">
+        <span class="section-label">Our Values</span>
+        <h2 class="section-title">Principles That <span>Guide Us</span></h2>
+        <p class="body-text" style="margin-bottom: 24px;">Everything we do is grounded in a set of core values that keep us accountable to our communities and the planet.</p>
+        <div class="values-grid">
+          <div class="value-chip">
+            <span class="chip-icon"><i class="fas fa-broom"></i></span>
+            <span>Cleanliness First</span>
+          </div>
+          <div class="value-chip">
+            <span class="chip-icon"><i class="fas fa-leaf"></i></span>
+            <span>Sustainability in Action</span>
+          </div>
+          <div class="value-chip">
+            <span class="chip-icon"><i class="fas fa-shield-alt"></i></span>
+            <span>Transparency &amp; Responsibility</span>
+          </div>
+          <div class="value-chip">
+            <span class="chip-icon"><i class="fas fa-hands-helping"></i></span>
+            <span>Community Involvement</span>
+          </div>
+        </div>
+      </div>
+      <div class="about-image bounce-in">
+        <img src="D:\absoft\ccleanshield .com\assets\img\values2.png" alt="Our Values" loading="lazy">
+        <span class="about-image-tag">Values</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ─── FOOTER ───────────────────────────────────────── -->
+<footer>
+  <div class="container">
+    <div class="footer-container">
+      <div class="footer-about">
+        <a href="index.html" class="footer-logo">
+          <img src="assets/img/logo.png" alt="Logo" class="logo-img" onerror="this.style.display='none'">
+          <span class="logo-text">Cclean<span>Shield</span></span>
+        </a>
+        <p>High standard &amp; luxury cleaning service. Eco-friendly solutions for a sustainable tomorrow.</p>
+        <div class="social-links">
+          <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+          <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+          <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+        </div>
+      </div>
+      <div class="footer-links">
+        <h3>Quick Links</h3>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="gymfitness.html">Services</a></li>
+          <li><a href="Gallery.html">Gallery</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-contact">
+        <h3>Contact Us</h3>
+        <div class="contact-item">
+          <i class="fas fa-map-marker-alt"></i>
+          <div>Shop No 2,3,4 Ayush Regency, Plot No 53,54,55 Sector 20 Kamothe-Panvel, Navi Mumbai - 410209</div>
+        </div>
+        <div class="contact-item">
+          <i class="fas fa-phone-alt"></i>
+          <div>+91 9152919955</div>
+        </div>
+        <div class="contact-item">
+          <i class="fas fa-envelope"></i>
+          <div>info@ccleanshield.com</div>
+        </div>
+      </div>
+    </div>
+    <div class="copyright">&copy; 2025 Cclean Shield. All Rights Reserved. Design by AB Software Solution</div>
+  </div>
+</footer>
+
+<!-- ─── SCRIPTS (original functionality preserved) ─── -->
+<script>
+  // Mobile menu
+  const mobileMenu = document.getElementById('mobile-menu');
+  const mainNav = document.getElementById('main-nav');
+  mobileMenu.addEventListener('click', () => mainNav.classList.toggle('active'));
+
+  // Scroll animations — same IntersectionObserver logic
+  document.addEventListener('DOMContentLoaded', function () {
+    const sections = document.querySelectorAll('.animated-section');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add('visible');
+      });
+    }, { threshold: 0.1 });
+    sections.forEach(s => observer.observe(s));
+  });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,1067 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+/* ========== Responsive Design ========== */
+@media (max-width: 992px) {
+  .header-container {
+    flex-wrap: wrap;
+    justify-content: space-between;
+    padding: 0 1rem;
+  }
+
+  .mobile-menu {
+    display: block;
+    font-size: 1.5rem;
+    cursor: pointer;
+    color: #333;
+  }
+
+  #main-nav {
+    position: absolute;
+    top: 70px;
+    left: 0;
+    width: 100%;
+    background: #fff;
+    flex-direction: column;
+    align-items: flex-start;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease;
+    z-index: 999;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+  }
+
+  #main-nav.active {
+    max-height: 100vh;
+  }
+
+  #main-nav > li {
+    width: 100%;
+    padding: 10px 20px;
+    border-bottom: 1px solid #eee;
+  }
+
+  .dropdown-menu,
+  .mega-menu {
+    position: static;
+    display: none;
+    background: #f9f9f9;
+    padding: 10px;
+    width: 100%;
+    box-shadow: none;
+  }
+
+  #main-nav > li.active .dropdown-menu {
+    display: block;
+  }
+
+  .search-box {
+    width: 100%;
+    margin-top: 10px;
+  }
+
+  .footer-container {
+    flex-direction: column;
+    gap: 2rem;
+  }
+
+  .footer-about, .footer-links, .footer-contact {
+    margin-bottom: 30px;
+  }
+}
+
+@media (max-width: 768px) {
+  .feature-image {
+    height: 180px;
+  }
+
+  .product-info {
+    padding: 1rem;
+  }
+
+  .section-header h2 {
+    font-size: 1.8rem;
+  }
+
+  .feature-card h3 {
+    font-size: 1.1rem;
+  }
+
+  .quote-btn, .get-quote-btn {
+    font-size: 0.9rem;
+    padding: 10px;
+  }
+
+  .features-container {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+  }
+}
+
+@media (max-width: 576px) {
+  .features-container {
+    grid-template-columns: 1fr;
+  }
+
+  .feature-actions {
+    flex-direction: column;
+    gap: 0.8rem;
+  }
+
+  .quote-btn, .get-quote-btn {
+    width: 100%;
+    margin-right: 0;
+  }
+
+  .whatsapp-btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .section-header h2 {
+    font-size: 1.5rem;
+  }
+
+  .product-price {
+    font-size: 1.2rem;
+  }
+}
+
+
+
+          /* Base Styles */
+
+        /* Enhanced Rowers Section Styles */
+        .product-section {
+            padding: 3rem 2rem;
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4e8eb 100%);
+            margin: 2rem auto;
+            max-width: 1400px;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 3rem;
+            position: relative;
+            padding-bottom: 1.5rem;
+        }
+
+        .section-header h2 {
+            font-size: 2.5rem;
+            color: #2c3e50;
+            margin-bottom: 1rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-header h2:after {
+            content: '';
+            position: absolute;
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(to right, #3498db, #2ecc71);
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 2px;
+        }
+
+        .section-header p {
+            font-size: 1.1rem;
+            color: #7f8c8d;
+            max-width: 700px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        /* Enhanced Product Cards */
+        .products-container {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(300px, 1fr));
+            gap: 2rem;
+            padding: 0 1rem;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            position: relative;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.12);
+        }
+
+        .product-image {
+            height: 250px;
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+        .product-card:hover .product-image img {
+            transform: scale(1.08);
+        }
+
+        .quick-view {
+            position: absolute;
+            bottom: -40px;
+            left: 0;
+            width: 100%;
+            background: rgba(44, 62, 80, 0.9);
+            color: white;
+            text-align: center;
+            padding: 10px 0;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        .product-card:hover .quick-view {
+            bottom: 0;
+        }
+
+        .product-info {
+            padding: 1.8rem;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            background: white;
+        }
+
+        .product-category {
+            display: inline-block;
+            background: linear-gradient(to right, #f39c12, #f1c40f);
+            color: white;
+            padding: 0.4rem 1rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            margin-bottom: 1rem;
+            align-self: flex-start;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-weight: 600;
+        }
+
+        .product-info h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            color: #2c3e50;
+            font-weight: 700;
+            line-height: 1.4;
+        }
+
+        .product-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .product-rating {
+            color: #f39c12;
+            font-size: 0.95rem;
+        }
+
+        .rating-count {
+            color: #7f8c8d;
+            font-size: 0.85rem;
+            margin-left: 5px;
+        }
+
+        .product-stock {
+            font-size: 0.8rem;
+            font-weight: 700;
+            padding: 0.3rem 0.7rem;
+            border-radius: 20px;
+        }
+
+        .in-stock {
+            background-color: rgba(46, 204, 113, 0.15);
+            color: #27ae60;
+        }
+
+        .low-stock {
+            background-color: rgba(241, 196, 15, 0.15);
+            color: #f39c12;
+        }
+
+        .out-of-stock {
+            background-color: rgba(231, 76, 60, 0.15);
+            color: #e74c3c;
+        }
+
+        .product-price {
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .current-price {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: #e74c3c;
+            margin-right: 0.5rem;
+        }
+
+        .original-price {
+            font-size: 1rem;
+            color: #95a5a6;
+            text-decoration: line-through;
+        }
+
+        .discount-badge {
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: white;
+            background: linear-gradient(to right, #e74c3c, #c0392b);
+            padding: 0.3rem 0.7rem;
+            border-radius: 20px;
+        }
+
+        .product-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: auto;
+            padding-top: 1rem;
+            border-top: 1px solid #ecf0f1;
+        }
+
+        .get-quote-btn {
+            background: #0943a1;
+            color: white;
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 700;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            font-size: 1rem;
+            flex: 1;
+            text-align: center;
+            margin-right: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            box-shadow: 0 4px 6px rgba(52, 152, 219, 0.2);
+        }
+
+        .get-quote-btn:hover {
+            background: black;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(41, 128, 185, 0.3);
+        }
+
+        .action-icons {
+            display: flex;
+            gap: 0.8rem;
+        }
+
+        .whatsapp-btn {
+            background: linear-gradient(to right, #25D366, #128C7E);
+            color: white;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            flex-shrink: 0;
+            box-shadow: 0 4px 6px rgba(37, 211, 102, 0.2);
+        }
+
+        .whatsapp-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 8px 15px rgba(37, 211, 102, 0.3);
+        }
+
+        /* Responsive Adjustments */
+        @media (max-width: 992px) {
+            .section-header h2 {
+                font-size: 2.2rem;
+            }
+
+            .products-container {
+                grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            }
+        }
+
+        @media (max-width: 768px) {
+            .product-section {
+                padding: 2rem 1rem;
+            }
+
+            .section-header h2 {
+                font-size: 2rem;
+            }
+
+            .section-header p {
+                font-size: 1rem;
+            }
+
+            .product-image {
+                height: 220px;
+            }
+
+            .product-info {
+                padding: 1.5rem;
+            }
+
+            .get-quote-btn {
+                padding: 0.7rem 1.2rem;
+                font-size: 0.9rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .section-header h2 {
+                font-size: 1.8rem;
+            }
+
+            .products-container {
+                grid-template-columns: 1fr;
+            }
+
+            .product-actions {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .get-quote-btn {
+                width: 100%;
+                margin-right: 0;
+            }
+
+            .action-icons {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .whatsapp-btn {
+                width: 100%;
+                border-radius: 8px;
+                height: auto;
+                padding: 0.7rem;
+            }
+        }
+
+        /* Modal styles */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            padding-top: 100px;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0, 0, 0, 0.9);
+        }
+
+        .modal-content {
+            margin: auto;
+            display: block;
+            width: 80%;
+            max-width: 700px;
+            animation-name: zoom;
+            animation-duration: 0.6s;
+        }
+
+        @keyframes zoom {
+            from {
+                transform: scale(0)
+            }
+
+            to {
+                transform: scale(1)
+            }
+        }
+
+        .close {
+            position: absolute;
+            top: 15px;
+            right: 35px;
+            color: #f1f1f1;
+            font-size: 40px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .close:hover,
+        .close:focus {
+            color: #bbb;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        /* Responsive modal image */
+        @media only screen and (max-width: 700px) {
+            .modal-content {
+                width: 100%;
+            }
+        }
+
+
+        /* Quote Form Modal Styles */
+        .quote-modal {
+            display: none;
+            position: fixed;
+            z-index: 1001;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            overflow: auto;
+        }
+
+        .quote-modal-content {
+            background-color: #fefefe;
+            margin: 5% auto;
+            padding: 30px;
+            border-radius: 10px;
+            width: 90%;
+            max-width: 600px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            position: relative;
+        }
+
+        .quote-close {
+            position: absolute;
+            top: 15px;
+            right: 25px;
+            color: #aaa;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .quote-close:hover {
+            color: #e74c3c;
+        }
+
+        .quote-form h3 {
+            margin-top: 0;
+            color: #2c3e50;
+            font-size: 1.5rem;
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .quote-form .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .quote-form label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: #2c3e50;
+        }
+
+        .quote-form input,
+        .quote-form textarea,
+        .quote-form select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        .quote-form input:focus,
+        .quote-form textarea:focus,
+        .quote-form select:focus {
+            border-color: #0943a1;
+            outline: none;
+        }
+
+        .quote-form textarea {
+            height: 120px;
+            resize: vertical;
+        }
+
+        .quote-submit-btn {
+            background: #0943a1;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            width: 100%;
+            transition: all 0.3s ease;
+        }
+
+        .quote-submit-btn:hover {
+            background: #07307d;
+        }
+
+        .quote-success {
+            display: none;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .quote-success i {
+            color: #2ecc71;
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .quote-success h3 {
+            color: #2ecc71;
+            margin-bottom: 1rem;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header Section -->
+    <header id="main-header">
+        <div class="container header-container">
+            <div class="logo">
+                <a href="index.html"><i class="fas fa-dumbbell"></i> <span>FlexDeal</span></a>
+            </div>
+            <nav>
+                <ul id="main-nav">
+                    <li><a href="index.html" >HomeFitness </i></a>
+                        <ul class="dropdown-menu mega-menu">
+                            <li>
+                                <h4>Home Fitness Categories</h4>
+                                <ul>
+                                    <li><a href="hometreadmills.html"><i class="fas fa-running"></i> Treadmills</a></li>
+                                    <li><a href="homeEllipticals.html"><i class="fas fa-walking"></i> Ellipticals</a>
+                                    </li>
+                                    <li><a href="homeExercise.html"><i class="fas fa-bicycle"></i> Exercise Bikes</a>
+                                    </li>
+                                    <li><a href="strength.html"><i class="fas fa-dumbbell"></i> Strength and Benches</a>
+                                    </li>
+                                </ul>
+                            </li>
+                            <li class="dropdown-image-box">
+                                <img src="https://files.idyllic.app/files/static/3084905" alt="Home Fitness Equipment">
+                                <div class="dropdown-image-content">
+                                    <h4>Home Gym Solutions</h4>
+                                    <a href="index.html" class="btn">View All</a>
+                                </div>
+                            </li>
+                        </ul>
+                    </li>
+                    <li><a href="gymfitness.html" class="active">GymFitness </i></a>
+                        <ul class="dropdown-menu mega-menu">
+                            <li>
+                                <h4>Commercial Equipment</h4>
+                                <ul>
+                                    <li><a href="gymtreadmills.html"><i class="fas fa-running"></i> Treadmills</a></li>
+                                    <li><a href="gymEllipticals.html"><i class="fas fa-walking"></i> Ellipticals</a>
+                                    </li>
+                                    <li><a href="gymExercise.html"><i class="fas fa-bicycle"></i> Exercise Bikes</a>
+                                    </li>
+                                    <li><a href="rowers.html"><i class="fas fa-water"></i> Rowers</a></li>
+                                    <li><a href="pinloaded.html"><i class="fas fa-weight"></i> Pin Loaded</a></li>
+                                    <li><a href="plateloaded.html"><i class="fas fa-weight"></i> Plate Loaded</a></li>
+                                    <li><a href="benches.html"><i class="fas fa-weight"></i> Benches and Rack</a></li>
+                                    <!-- <li><a href="dumbells.html"><i class="fas fa-weight"></i> Dumbells</a></li> -->
+                                </ul>
+                            </li>
+                            <li class="dropdown-image-box">
+                                <img src="https://img.freepik.com/free-photo/gym-with-indoor-cycling-equipment_23-2149270210.jpg?uid=R202996531&ga=GA1.1.1448600281.1749010097&semt=ais_hybrid&w=740" alt="Commercial Gym Equipment">
+                                <div class="dropdown-image-content">
+                                    <h4>Professional Grade</h4>
+                                    <a href="gymfitness.html" class="btn">View All</a>
+                                </div>
+                            </li>
+                        </ul>
+                    </li>
+                    <li><a href="brands.html" >Brands</a></li>
+                    <li><a href="accessories.html" >Accessories </i></a></li>
+                    <li><a href="wellness.html">Wellness </i></a></li>
+                    <li><a href="about.html">About </i></a>
+                        <!-- <ul class="dropdown-menu">
+                            <li><a href="brands.html#reebok"><i class="fas fa-tag"></i> Reebok</a></li>
+                            <li><a href="brands.html#welcare"><i class="fas fa-tag"></i> Welcare</a></li>
+                            <li><a href="brands.html#firm"><i class="fas fa-tag"></i> Firm</a></li>
+                            <li><a href="brands.html#accunique"><i class="fas fa-tag"></i> Accunique</a></li>
+                            <li><a href="brands.html#accunique"><i class="fas fa-tag"></i> Proiorn</a></li>
+                            <li><a href="brands.html#accunique"><i class="fas fa-tag"></i> Flexdeal</a></li>
+                        </ul> -->
+                    </li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+            <div class="nav-actions">
+                <!-- <div class="search-box">
+                    <input type="text" placeholder="Search products...">
+                    <button><i class="fas fa-search"></i></button>
+                </div>
+                <div class="cart-icon" id="cart-icon">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count">3</span>
+                </div> -->
+                <div class="mobile-menu" id="mobile-menu">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </div> 
+        </div>
+    </header>
+
+    <!-- Rowers -->
+    <!-- Rowers Section -->
+    <section class="product-section">
+        <div class="section-header">
+            <h2>Premium Rowing Machines</h2>
+            <p>Experience full-body workouts with our high-quality rowing machines</p>
+        </div>
+        <div class="products-container">
+            <!-- Product 1 -->
+            <div class="product-card">
+                <div class="product-image"
+                    onclick="openModal('https://welcarefitness.com/image/cache/catalog/FM6800-1000x1000.jpg')">
+                    <img src="https://welcarefitness.com/image/cache/catalog/FM6800-1000x1000.jpg"
+                        alt="FM6800 AIR ROWER MAGNETIC">
+                    <div class="quick-view">Quick View</div>
+                </div>
+                <div class="product-info">
+                    <span class="product-category">Commercial Rowers</span>
+                    <h3>FM6800 AIR ROWER MAGNETIC</h3>
+                    <div class="product-meta">
+                        <div class="product-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                            <span class="rating-count">(8)</span>
+                        </div>
+                        <div class="product-stock in-stock">In Stock</div>
+                    </div>
+                    <div class="product-price">
+                        <span class="current-price">Rs.187,620.00</span>
+                        <span class="original-price">Rs.199,900.00</span>
+                        <span class="discount-badge">6% OFF</span>
+                    </div>
+                    <div class="product-actions">
+                        <!-- <a href="#quote-form" class="get-quote-btn">Get Quote</a> -->
+                        <a href="#" class="get-quote-btn"
+                            onclick="openQuoteForm('FM6800 AIR ROWER MAGNETIC', 'Rs.187,620.00', 'https://welcarefitness.com/image/cache/catalog/FM6800-1000x1000.jpg')">Get
+                            Quote</a>
+                        <div class="action-icons">
+                            <a href="https://wa.me/919322582246?text=I'm%20interested%20in%20FM6800%20AIR%20ROWER%20MAGNETIC"
+                                class="whatsapp-btn" title="Contact on WhatsApp">
+                                <i class="fab fa-whatsapp"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product 2 -->
+            <div class="product-card">
+                <div class="product-image"
+                    onclick="openModal('https://www.maxprofitness.in/cdn/shop/products/MP670-ROWING-MACHINE-1_900x.jpg?v=1681793096')">
+                    <img src="https://www.maxprofitness.in/cdn/shop/products/MP670-ROWING-MACHINE-1_900x.jpg?v=1681793096"
+                        alt="MP670 ROWING MACHINE">
+                    <div class="quick-view">Quick View</div>
+                </div>
+                <div class="product-info">
+                    <span class="product-category">Home Rowers</span>
+                    <h3>MP670 ROWING MACHINE</h3>
+                    <div class="product-meta">
+                        <div class="product-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="far fa-star"></i>
+                            <span class="rating-count">(12)</span>
+                        </div>
+                        <div class="product-stock low-stock">Low Stock</div>
+                    </div>
+                    <div class="product-price">
+                        <span class="current-price">Rs.51,920.00</span>
+                        <span class="original-price">Rs.54,900.00</span>
+                        <span class="discount-badge">5% OFF</span>
+                    </div>
+                    <div class="product-actions">
+                        <!-- <a href="#quote-form" class="get-quote-btn">Get Quote</a> -->
+                         <a href="#" class="get-quote-btn"
+                            onclick="openQuoteForm('MP670 ROWING MACHINE', 'Rs.51,920.00', 'https://www.maxprofitness.in/cdn/shop/products/MP670-ROWING-MACHINE-1_900x.jpg?v=1681793096')">Get
+                            Quote</a>
+                        <div class="action-icons">
+                            <a href="https://wa.me/919322582246?text=I'm%20interested%20in%20MP670%20ROWING%20MACHINE"
+                                class="whatsapp-btn" title="Contact on WhatsApp">
+                                <i class="fab fa-whatsapp"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Modal Structure -->
+    <div id="imageModal" class="modal">
+        <span class="close">&times;</span>
+        <img class="modal-content" id="modalImage">
+    </div>
+
+    <!-- Quote Form Modal -->
+    <div id="quoteModal" class="quote-modal">
+        <div class="quote-modal-content">
+            <span class="quote-close" onclick="closeQuoteModal()">&times;</span>
+            <form id="quoteForm" class="quote-form" onsubmit="submitQuoteForm(event)">
+                <h3>Request a Quote</h3>
+                <input type="hidden" id="quoteProductName" name="productName">
+                <input type="hidden" id="quoteProductPrice" name="productPrice">
+                <input type="hidden" id="quoteProductImage" name="productImage">
+
+                <div class="form-group">
+                    <label for="quoteName">Full Name*</label>
+                    <input type="text" id="quoteName" name="name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="quoteEmail">Email*</label>
+                    <input type="email" id="quoteEmail" name="email" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="quotePhone">Phone Number*</label>
+                    <input type="tel" id="quotePhone" name="phone" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="quoteCity">City*</label>
+                    <input type="text" id="quoteCity" name="city" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="quoteMessage">Additional Information</label>
+                    <textarea id="quoteMessage" name="message"
+                        placeholder="Any specific requirements or questions..."></textarea>
+                </div>
+
+                <button type="submit" class="quote-submit-btn">Submit Request</button>
+            </form>
+
+            <div id="quoteSuccess" class="quote-success">
+                <i class="fas fa-check-circle"></i>
+                <h3>Thank You!</h3>
+                <p>Your quote request has been submitted successfully.</p>
+                <p>We'll contact you shortly with more details.</p>
+            </div>
+        </div>
+    </div>
+
+
+
+
+ <!-- Footer -->
+   <footer>
+        <div class="container">
+            <div class="footer-container">
+                <div class="footer-about">
+                    <a href="index.html" class="footer-logo"><i class="fas fa-dumbbell"></i> FlexDeal</a>
+                    <p>We're dedicated to providing premium fitness equipment and accessories to help you
+                        achieve your health and wellness goals.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-links">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="index.html">HomeFitness</a></li>
+                        <li><a href="gymfitness.html">GymFitness</a></li>
+                        <li><a href="accessories.html">Accessories</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="contact.html">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div class="footer-contact">
+                    <h3>Contact Us</h3>
+                    <div class="contact-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div>Fatima Nagar Wanowrie Road, Pune-Solapur Road, Near Kalubai Chowk, Pune <br>Flat No: 111,
+                            1st Floor, Inside 93 Avenue, Pune Maharashtra 411022</div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-phone-alt"></i>
+                        <div>+919322582246 </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <div>flexdealfitness@gmail.com</div>
+                    </div>
+                </div>
+            </div>
+            <div class="copyright">
+                &copy; 2025 FlexDeal Fitness. All Rights Reserved. Design by AB Software Solution
+            </div>
+        </div>
+    </footer>
+
+
+
+
+
+    <script>
+        // Get the modal element
+        const modal = document.getElementById("imageModal");
+
+        // Get the image inside the modal
+        const modalImg = document.getElementById("modalImage");
+
+        // Get the <span> element that closes the modal
+        const closeBtn = document.getElementsByClassName("close")[0];
+
+        // Function to open the modal with the clicked image
+        function openModal(imgSrc) {
+            modal.style.display = "block";
+            modalImg.src = imgSrc;
+        }
+
+        // When the user clicks on <span> (x), close the modal
+        closeBtn.onclick = function () {
+            modal.style.display = "none";
+        }
+
+        // When the user clicks anywhere outside of the modal, close it
+        window.onclick = function (event) {
+            if (event.target == modal) {
+                modal.style.display = "none";
+            }
+        }
+
+        // Close modal when pressing Escape key
+        document.addEventListener('keydown', function (event) {
+            if (event.key === "Escape") {
+                modal.style.display = "none";
+            }
+        });
+
+        // Quote Form functionality
+        let currentProduct = {};
+        
+        function openQuoteForm(productName, productPrice, productImage) {
+            currentProduct = {
+                name: productName,
+                price: productPrice,
+                image: productImage
+            };
+            
+            document.getElementById('quoteProductName').value = productName;
+            document.getElementById('quoteProductPrice').value = productPrice;
+            document.getElementById('quoteProductImage').value = productImage;
+            
+            document.getElementById('quoteForm').style.display = 'block';
+            document.getElementById('quoteSuccess').style.display = 'none';
+            document.getElementById('quoteModal').style.display = 'block';
+            document.body.style.overflow = 'hidden';
+        }
+        
+        function closeQuoteModal() {
+            document.getElementById('quoteModal').style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+        
+        function submitQuoteForm(event) {
+            event.preventDefault();
+            
+            const formData = {
+                productName: document.getElementById('quoteProductName').value,
+                productPrice: document.getElementById('quoteProductPrice').value,
+                productImage: document.getElementById('quoteProductImage').value,
+                name: document.getElementById('quoteName').value,
+                email: document.getElementById('quoteEmail').value,
+                phone: document.getElementById('quotePhone').value,
+                city: document.getElementById('quoteCity').value,
+                message: document.getElementById('quoteMessage').value
+            };
+            
+            // Add to cart (quote requests)
+            addToCart(formData);
+            
+            // Show success message
+            document.getElementById('quoteForm').style.display = 'none';
+            document.getElementById('quoteSuccess').style.display = 'block';
+            
+            // Reset form
+            document.getElementById('quoteForm').reset();
+            
+            // Close modal after 3 seconds
+            setTimeout(() => {
+                closeQuoteModal();
+            }, 3000);
+            
+            // Send email notification (simulated)
+            sendEmailNotification(formData);
+        }
+    </script>
+ </script>
+<script>
+  const mobileMenu = document.getElementById('mobile-menu');
+  const mainNav = document.getElementById('main-nav');
+  const navItems = document.querySelectorAll('#main-nav > li');
+
+  mobileMenu.addEventListener('click', () => {
+    mainNav.classList.toggle('active');
+  });
+
+  navItems.forEach(item => {
+    const link = item.querySelector('a');
+    const dropdown = item.querySelector('.dropdown-menu');
+    if (dropdown) {
+      link.addEventListener('click', (e) => {
+        if (window.innerWidth <= 992) {
+          e.preventDefault();
+          item.classList.toggle('active');
+        }
+      });
+    }
+  });
+</script>
+
+</body>
+
+</html>
