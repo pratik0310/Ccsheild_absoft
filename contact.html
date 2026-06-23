@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Contact — Cclean Shield</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800;900&family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
   <style>
-    /* ─── TOKENS (same as home) ───────────────────────────── */
+    /* ─── TOKENS ───────────────────────────────────────────── */
     :root {
       --green-deep:  #1B4332;
       --green-mid:   #2D6A4F;
@@ -45,7 +45,7 @@
     a { text-decoration: none; color: inherit; }
     ul { list-style: none; }
 
-    /* ─── HEADER (identical to home) ─────────────────────── */
+    /* ─── HEADER ─────────────────────────────────────────── */
     #main-header {
       position: fixed;
       top: 0; left: 0; right: 0;
@@ -53,29 +53,33 @@
       background: var(--green-deep);
       z-index: 1000;
       box-shadow: 0 2px 20px rgba(0,0,0,.25);
+      display: flex;
+      align-items: center;
     }
     .header-container {
       max-width: 1200px;
       margin: 0 auto;
       padding: 0 24px;
-      height: 100%;
+      width: 100%;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 24px;
     }
-    .logo a { display: flex; align-items: center; gap: 10px; }
-    .logo-img { height: 40px; width: auto; border-radius: 4px; }
+    .logo a { display: flex; align-items: center; gap: 12px; }
+    .logo-img { height: 60px; width: auto; border-radius: 8px; object-fit: contain; }
     .logo-text {
       font-family: 'Syne', sans-serif;
-      font-size: 1.4rem;
+      font-size: 1.5rem;
       font-weight: 800;
       color: var(--white);
       letter-spacing: -.3px;
+      white-space: nowrap;
     }
     .logo-text span { color: var(--green-fresh); }
 
-    #main-nav { display: flex; align-items: center; gap: 4px; }
+    #main-nav { display: flex; align-items: center; gap: 4px; margin: 0; padding: 0; }
+    #main-nav li { display: inline-block; }
     #main-nav li a {
       display: block;
       padding: 8px 16px;
@@ -93,14 +97,34 @@
       cursor: pointer;
       color: var(--white);
       font-size: 1.4rem;
-      padding: 8px;
+      padding: 8px 12px;
       border-radius: var(--radius-sm);
       background: rgba(255,255,255,.1);
       border: none;
+      line-height: 1;
+      flex-shrink: 0;
     }
     .mobile-menu:hover { background: rgba(255,255,255,.2); }
 
-    /* ─── PAGE HERO BANNER ────────────────────────────────── */
+    /* ─── SIDE SLIDE NAV OVERLAY ─── */
+    .nav-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,.5);
+      z-index: 999;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.4s ease, visibility 0.4s ease;
+    }
+    .nav-overlay.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    /* ─── PAGE HERO ───────────────────────────────────────── */
     .page-hero {
       position: relative;
       height: 420px;
@@ -158,6 +182,7 @@
     .page-hero-content h1 em { font-style: normal; color: var(--green-fresh); }
     .page-hero-content p {
       font-size: clamp(.95rem, 2vw, 1.2rem);
+      font-weight: 500;
       color: rgba(255,255,255,.82);
       line-height: 1.6;
       max-width: 520px;
@@ -165,7 +190,6 @@
       animation: fadeUp .6s ease .2s both;
     }
 
-    /* breadcrumb */
     .breadcrumb {
       position: absolute;
       bottom: 24px;
@@ -218,7 +242,12 @@
     }
     .section-title span { color: var(--green-fresh); }
     .section-subtitle {
-      font-size: 1rem; color: var(--slate-mid); line-height: 1.7; max-width: 560px;
+      font-size: 1rem;
+      font-weight: 500;
+      color: var(--slate-mid);
+      line-height: 1.7;
+      max-width: 560px;
+      letter-spacing: -0.1px;
     }
 
     /* ─── CONTACT SECTION ─────────────────────────────────── */
@@ -230,6 +259,56 @@
       gap: 56px;
       align-items: start;
       margin-bottom: 80px;
+    }
+
+    /* ─── SMOOTH ANIMATIONS ────────────────────────────────── */
+    .animate-on-scroll {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.7s cubic-bezier(.4,0,.2,1),
+                  transform 0.7s cubic-bezier(.4,0,.2,1);
+    }
+    .animate-on-scroll.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .animate-on-scroll.delay-1 { transition-delay: 0.1s; }
+    .animate-on-scroll.delay-2 { transition-delay: 0.2s; }
+    .animate-on-scroll.delay-3 { transition-delay: 0.3s; }
+    .animate-on-scroll.delay-4 { transition-delay: 0.4s; }
+    .animate-on-scroll.delay-5 { transition-delay: 0.5s; }
+
+    .animate-left {
+      opacity: 0;
+      transform: translateX(-30px);
+      transition: opacity 0.7s cubic-bezier(.4,0,.2,1),
+                  transform 0.7s cubic-bezier(.4,0,.2,1);
+    }
+    .animate-left.visible {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    .animate-right {
+      opacity: 0;
+      transform: translateX(30px);
+      transition: opacity 0.7s cubic-bezier(.4,0,.2,1),
+                  transform 0.7s cubic-bezier(.4,0,.2,1);
+    }
+    .animate-right.visible {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    .animate-scale {
+      opacity: 0;
+      transform: scale(0.96);
+      transition: opacity 0.7s cubic-bezier(.4,0,.2,1),
+                  transform 0.7s cubic-bezier(.4,0,.2,1);
+    }
+    .animate-scale.visible {
+      opacity: 1;
+      transform: scale(1);
     }
 
     /* Info cards */
@@ -251,7 +330,7 @@
     .info-card:hover {
       border-left-color: var(--green-fresh);
       box-shadow: var(--shadow-md);
-      transform: translateX(4px);
+      transform: translateX(6px);
     }
     .info-card-icon {
       width: 46px; height: 46px;
@@ -261,20 +340,28 @@
       display: flex; align-items: center; justify-content: center;
       color: var(--green-mid);
       font-size: 1.1rem;
+      transition: all var(--transition);
+    }
+    .info-card:hover .info-card-icon {
+      background: var(--green-fresh);
+      color: var(--white);
+      transform: scale(1.05);
     }
     .info-card-body h4 {
       font-family: 'Syne', sans-serif;
       font-size: .88rem;
-      font-weight: 700;
+      font-weight: 800;
       color: var(--green-deep);
       margin-bottom: 4px;
       letter-spacing: .2px;
       text-transform: uppercase;
     }
     .info-card-body p {
-      font-size: .88rem;
+      font-size: .9rem;
+      font-weight: 500;
       color: var(--slate-mid);
       line-height: 1.6;
+      letter-spacing: -0.1px;
     }
     .info-card-body a { color: var(--slate-mid); transition: color var(--transition); }
     .info-card-body a:hover { color: var(--green-fresh); }
@@ -282,7 +369,7 @@
     /* Social row */
     .social-row h4 {
       font-family: 'Syne', sans-serif;
-      font-size: .88rem; font-weight: 700; text-transform: uppercase;
+      font-size: .88rem; font-weight: 800; text-transform: uppercase;
       color: var(--green-deep); margin-bottom: 14px; letter-spacing: .3px;
     }
     .social-icons { display: flex; gap: 10px; }
@@ -306,6 +393,10 @@
       padding: 44px 40px;
       box-shadow: var(--shadow-md);
       border-top: 4px solid var(--green-fresh);
+      transition: box-shadow var(--transition);
+    }
+    .contact-form-card:hover {
+      box-shadow: var(--shadow-lg);
     }
     .contact-form-card .section-label { margin-bottom: 8px; }
     .contact-form-card .section-title { font-size: 1.8rem; margin-bottom: 28px; }
@@ -319,7 +410,7 @@
     .form-group label {
       display: block;
       font-size: .82rem;
-      font-weight: 600;
+      font-weight: 700;
       color: var(--green-deep);
       margin-bottom: 7px;
       letter-spacing: .2px;
@@ -334,9 +425,10 @@
       border-radius: var(--radius-sm);
       font-family: 'Inter', sans-serif;
       font-size: .92rem;
+      font-weight: 500;
       color: var(--slate);
       background: var(--white);
-      transition: border-color var(--transition), box-shadow var(--transition);
+      transition: border-color var(--transition), box-shadow var(--transition), transform var(--transition);
       outline: none;
     }
     .form-group input:focus,
@@ -344,6 +436,7 @@
     .form-group select:focus {
       border-color: var(--green-fresh);
       box-shadow: 0 0 0 3px rgba(82,183,136,.15);
+      transform: scale(1.01);
     }
     .form-group input::placeholder,
     .form-group textarea::placeholder { color: var(--slate-light); }
@@ -354,7 +447,7 @@
       padding: 14px 28px;
       border-radius: var(--radius-sm);
       font-family: 'Inter', sans-serif;
-      font-weight: 600; font-size: .95rem;
+      font-weight: 700; font-size: .95rem;
       cursor: pointer; border: none;
       transition: all var(--transition);
     }
@@ -370,7 +463,6 @@
     }
     .btn-full { width: 100%; justify-content: center; }
 
-    /* success msg */
     .form-success {
       display: none;
       align-items: center;
@@ -380,11 +472,17 @@
       border-radius: var(--radius-sm);
       padding: 14px 18px;
       font-size: .9rem;
-      font-weight: 500;
+      font-weight: 600;
       margin-top: 16px;
+      animation: successPop 0.4s cubic-bezier(.68,-.55,.265,1.55) forwards;
     }
     .form-success.show { display: flex; }
     .form-success i { font-size: 1.2rem; color: var(--green-mid); }
+
+    @keyframes successPop {
+      0% { opacity: 0; transform: scale(0.9); }
+      100% { opacity: 1; transform: scale(1); }
+    }
 
     /* ─── MAP SECTION ─────────────────────────────────────── */
     .map-section { background: var(--green-pale); padding: 96px 0; }
@@ -397,6 +495,10 @@
       box-shadow: var(--shadow-lg);
       position: relative;
       padding-top: 45%;
+      transition: box-shadow var(--transition);
+    }
+    .map-wrapper:hover {
+      box-shadow: var(--shadow-lg), 0 0 0 2px var(--green-fresh);
     }
     .map-wrapper iframe {
       position: absolute;
@@ -405,7 +507,7 @@
       border: 0;
     }
 
-    /* ─── FOOTER (identical to home) ─────────────────────── */
+    /* ─── FOOTER ─────────────────────────────────────────── */
     footer {
       background: var(--slate);
       color: rgba(255,255,255,.75);
@@ -423,7 +525,13 @@
     .footer-logo .logo-img { height: 36px; border-radius: 4px; }
     .footer-logo .logo-text { font-family: 'Syne', sans-serif; font-size: 1.3rem; font-weight: 800; color: #fff; }
     .footer-logo .logo-text span { color: var(--green-fresh); }
-    .footer-about p { font-size: .875rem; line-height: 1.7; margin-bottom: 24px; }
+    .footer-about p {
+      font-size: .9rem;
+      font-weight: 500;
+      line-height: 1.7;
+      margin-bottom: 24px;
+      letter-spacing: -0.1px;
+    }
     .footer-social { display: flex; gap: 10px; }
     .footer-social a {
       width: 36px; height: 36px; border-radius: 50%;
@@ -440,9 +548,12 @@
     }
     .footer-links ul li { margin-bottom: 10px; }
     .footer-links ul li a {
-      font-size: .875rem; color: rgba(255,255,255,.6);
+      font-size: .9rem;
+      font-weight: 500;
+      color: rgba(255,255,255,.6);
       transition: color var(--transition);
       display: flex; align-items: center; gap: 6px;
+      letter-spacing: -0.1px;
     }
     .footer-links ul li a::before {
       content: ''; display: block;
@@ -454,37 +565,95 @@
     .footer-links ul li a:hover::before { opacity: 1; }
     .contact-item {
       display: flex; gap: 12px; margin-bottom: 14px;
-      font-size: .875rem; align-items: flex-start;
+      font-size: .9rem;
+      font-weight: 500;
+      align-items: flex-start;
+      letter-spacing: -0.1px;
     }
     .contact-item i { color: var(--green-fresh); margin-top: 3px; flex-shrink: 0; }
-    .copyright { text-align: center; font-size: .8rem; color: rgba(255,255,255,.4); }
+    .copyright {
+      text-align: center;
+      font-size: .8rem;
+      font-weight: 500;
+      color: rgba(255,255,255,.4);
+    }
 
     /* ─── RESPONSIVE ──────────────────────────────────────── */
     @media (max-width: 992px) {
       .contact-grid { grid-template-columns: 1fr; gap: 48px; }
       .footer-container { grid-template-columns: 1fr 1fr; }
     }
+
     @media (max-width: 768px) {
       body { padding-top: 70px; }
       #main-header { height: 70px; }
+      .header-container { padding: 0 16px; gap: 8px; }
+
+      .logo a { flex-direction: row; gap: 8px; align-items: center; }
+      .logo-img { height: 40px; }
+      .logo-text { font-size: 1rem; white-space: nowrap; }
+
+      .mobile-menu {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-left: auto;
+        z-index: 1002;
+      }
+
+      /* ─── SIDE SLIDE NAV ─── */
       #main-nav {
         position: fixed;
-        top: 70px; left: 0; right: 0;
+        top: 0;
+        right: -320px;
+        width: 300px;
+        height: 100vh;
         background: var(--green-deep);
-        flex-direction: column; align-items: stretch;
-        padding: 16px; gap: 4px;
-        max-height: 0; overflow: hidden;
-        transition: max-height .4s ease;
-        box-shadow: 0 10px 20px rgba(0,0,0,.3);
+        flex-direction: column;
+        align-items: stretch;
+        padding: 80px 24px 30px;
+        gap: 4px;
+        transition: right 0.4s cubic-bezier(.4,0,.2,1);
+        box-shadow: -10px 0 40px rgba(0,0,0,.3);
+        z-index: 1001;
+        overflow-y: auto;
+        border-radius: 0;
       }
-      #main-nav.active { max-height: 100vh; overflow-y: auto; }
-      #main-nav li a { padding: 12px 16px; }
-      .mobile-menu { display: flex; align-items: center; justify-content: center; }
+      #main-nav.active { right: 0; }
+      #main-nav li { display: block; width: 100%; border-bottom: 1px solid rgba(255,255,255,.06); }
+      #main-nav li:last-child { border-bottom: none; }
+      #main-nav li a {
+        padding: 14px 16px;
+        border-radius: var(--radius-sm);
+        font-size: 1.1rem;
+        font-weight: 600;
+        width: 100%;
+        text-align: left;
+        color: rgba(255,255,255,.7);
+      }
+      #main-nav li a:hover { background: rgba(255,255,255,.1); color: var(--white); }
+      #main-nav li a.active { color: var(--green-fresh); background: rgba(82,183,136,.1); }
+
       .page-hero { height: 320px; }
       .contact-form-card { padding: 28px 20px; }
       .form-row { grid-template-columns: 1fr; }
       .map-wrapper { padding-top: 65%; }
+      section { padding: 64px 0; }
     }
+
+    @media (max-width: 480px) {
+      #main-header { height: 60px; }
+      body { padding-top: 60px; }
+      .page-hero { height: 280px; }
+      .logo-img { height: 32px; }
+      .logo-text { font-size: 0.85rem; }
+      #main-nav { width: 280px; right: -280px; padding: 70px 20px 20px; }
+      #main-nav li a { padding: 12px 14px; font-size: 1rem; }
+      .mobile-menu { font-size: 1.2rem; padding: 6px 10px; }
+      .contact-section { padding: 48px 0; }
+      .map-section { padding: 48px 0; }
+    }
+
     @media (max-width: 576px) {
       .footer-container { grid-template-columns: 1fr; gap: 32px; }
       .page-hero { height: 280px; }
@@ -492,6 +661,9 @@
   </style>
 </head>
 <body>
+
+<!-- ─── NAV OVERLAY ─── -->
+<div class="nav-overlay" id="navOverlay"></div>
 
 <!-- ─── HEADER ─────────────────────────────────────────── -->
 <header id="main-header">
@@ -508,8 +680,8 @@
         <li><a href="index.html">Home</a></li>
         <li><a href="about.html">About</a></li>
         <li><a href="gymfitness.html">Services</a></li>
-        <li><a href="contact.html" class="active">Contact</a></li>
         <li><a href="Gallery.html">Gallery</a></li>
+        <li><a href="contact.html" class="active">Contact</a></li>
       </ul>
     </nav>
     <div class="nav-actions">
@@ -558,37 +730,37 @@
 
       <!-- Left: info -->
       <div class="contact-info-col">
-        <div class="contact-info-header">
+        <div class="contact-info-header animate-on-scroll">
           <span class="section-label">Get In Touch</span>
           <h2 class="section-title">We'd Love to <span>Hear From You</span></h2>
-          <p style="color:var(--slate-mid);font-size:.95rem;line-height:1.7">
+          <p class="section-subtitle" style="max-width:100%;">
             Have questions about our waste management services or need a quote? Reach out through any channel below — we respond within 24 hours.
           </p>
         </div>
 
         <div class="info-cards">
-          <div class="info-card">
+          <div class="info-card animate-left delay-1">
             <div class="info-card-icon"><i class="fas fa-map-marker-alt"></i></div>
             <div class="info-card-body">
               <h4>Our Office</h4>
               <p>Shop No 2,3,4 Ayush Regency, Plot No 53,54,55<br>Sector 20 Kamothe-Panvel, Navi Mumbai — 410209</p>
             </div>
           </div>
-          <div class="info-card">
+          <div class="info-card animate-left delay-2">
             <div class="info-card-icon"><i class="fas fa-phone-alt"></i></div>
             <div class="info-card-body">
               <h4>Phone</h4>
               <p><a href="tel:+919152919955">+91 9152919955</a></p>
             </div>
           </div>
-          <div class="info-card">
+          <div class="info-card animate-left delay-3">
             <div class="info-card-icon"><i class="fas fa-envelope"></i></div>
             <div class="info-card-body">
               <h4>Email</h4>
               <p><a href="mailto:info@ccleanshield.com">info@ccleanshield.com</a></p>
             </div>
           </div>
-          <div class="info-card">
+          <div class="info-card animate-left delay-4">
             <div class="info-card-icon"><i class="fas fa-clock"></i></div>
             <div class="info-card-body">
               <h4>Working Hours</h4>
@@ -597,7 +769,7 @@
           </div>
         </div>
 
-        <div class="social-row">
+        <div class="social-row animate-on-scroll delay-5">
           <h4>Follow Us</h4>
           <div class="social-icons">
             <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
@@ -610,7 +782,7 @@
       </div>
 
       <!-- Right: form -->
-      <div class="contact-form-card">
+      <div class="contact-form-card animate-right">
         <span class="section-label">Message Us</span>
         <h2 class="section-title">Send a <span>Message</span></h2>
         <form id="enquiryForm" novalidate>
@@ -653,11 +825,11 @@
 <!-- ─── MAP SECTION ─────────────────────────────────────── -->
 <section class="map-section">
   <div class="container">
-    <div class="section-header-center">
+    <div class="section-header-center animate-on-scroll">
       <span class="section-label" style="justify-content:center">Find Us</span>
       <h2 class="section-title" style="text-align:center">Our <span>Location</span></h2>
     </div>
-    <div class="map-wrapper">
+    <div class="map-wrapper animate-scale">
       <iframe
         src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1886.0364145106062!2d73.09632783854263!3d19.01651219554396!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3be7e987e562d951%3A0xa0920560a7cc0581!2sAayush%20Regency!5e0!3m2!1sen!2sin!4v1751870487086!5m2!1sen!2sin"
         allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
@@ -715,17 +887,56 @@
 
 <!-- ─── SCRIPTS ─────────────────────────────────────────── -->
 <script>
-  // Mobile menu
+  // ── Mobile menu (Side Slide) ──
   const mobileMenu = document.getElementById('mobile-menu');
   const mainNav    = document.getElementById('main-nav');
-  mobileMenu.addEventListener('click', () => mainNav.classList.toggle('active'));
+  const navOverlay = document.getElementById('navOverlay');
 
-  // Close nav on outside click
-  document.addEventListener('click', (e) => {
-    if (!e.target.closest('#main-header')) mainNav.classList.remove('active');
+  function openNav() {
+    mainNav.classList.add('active');
+    navOverlay.classList.add('active');
+    document.body.style.overflow = 'hidden';
+    mobileMenu.querySelector('i').className = 'fas fa-times';
+  }
+
+  function closeNav() {
+    mainNav.classList.remove('active');
+    navOverlay.classList.remove('active');
+    document.body.style.overflow = '';
+    mobileMenu.querySelector('i').className = 'fas fa-bars';
+  }
+
+  mobileMenu.addEventListener('click', function(e) {
+    e.stopPropagation();
+    if (mainNav.classList.contains('active')) {
+      closeNav();
+    } else {
+      openNav();
+    }
   });
 
-  // Form submit
+  navOverlay.addEventListener('click', closeNav);
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape' && mainNav.classList.contains('active')) closeNav();
+  });
+  document.querySelectorAll('#main-nav li a').forEach(link => {
+    link.addEventListener('click', closeNav);
+  });
+
+  // ── Scroll Animations ──
+  document.addEventListener('DOMContentLoaded', function() {
+    const elements = document.querySelectorAll('.animate-on-scroll, .animate-left, .animate-right, .animate-scale');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.15, rootMargin: '0px 0px -30px 0px' });
+    elements.forEach(el => observer.observe(el));
+  });
+
+  // ── Form submit ──
   document.getElementById('enquiryForm').addEventListener('submit', function(e) {
     e.preventDefault();
     const btn = this.querySelector('button[type="submit"]');
